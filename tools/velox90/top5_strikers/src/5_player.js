@@ -123,7 +123,7 @@ function player(pl,t,o={}){
   const cp=at(6,0),cq=wrap(0)[0]*tr[6][2]*.5;if(fc>-.2){g.fillStyle=sh_h2(D.s);g.beginPath();g.ellipse(cp[0]-nr[0]*0,cp[1],tr[6][2]*.95,Z*.055,Math.atan2(nr[1],nr[0]),0,7);g.fill()}
   g.strokeStyle=O;g.lineWidth=Z*.032+lw;g.beginPath();g.ellipse(cp[0],cp[1],tr[6][2]*.98,Z*.045,Math.atan2(nr[1],nr[0]),fc>-.2?0:Math.PI,fc>-.2?Math.PI:Math.PI*2);g.stroke();g.strokeStyle=kt==0?'#ffffff':kt==8?'#0c7a43':sh_h(jr);g.lineWidth=Z*.03;g.stroke()};
  const drawHead=()=>{const hp=P(M(0,pl.id=='H'?.915:star?.94:.93,.04)),np=P(M(0,.6,0));if(!hp||!np)return;
-  face(pl.id,hp[0],hp[1],Z*(star?.295:.195),Math.atan2(sd,fc),o.mood??(t>S.tg+.05?((pl.k==0)==(S.w=='M')&&pl.k<2?1:2):0),Math.atan2(hp[1]-np[1],hp[0]-np[0])+Math.PI/2)};
+  const hz=pl.hz||1,hR=Z*(star?.295:.195);face(pl.id,hp[0]+(hp[0]-np[0])/(Math.hypot(hp[0]-np[0],hp[1]-np[1])||1)*hR*(hz-1)*.95,hp[1]+(hp[1]-np[1])/(Math.hypot(hp[0]-np[0],hp[1]-np[1])||1)*hR*(hz-1)*.95,hR*hz,Math.atan2(sd,fc),o.mood??(t>S.tg+.05?((pl.k==0)==(S.w=='M')&&pl.k<2?1:2):0),Math.atan2(hp[1]-np[1],hp[0]-np[0])+Math.PI/2)};
  da(-near);dl(-near);dl(near);drawTorso();
  if(o.up){drawHead();da(near)}else{da(near);drawHead()}
 }

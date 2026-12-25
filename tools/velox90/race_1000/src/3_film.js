@@ -1,9 +1,9 @@
 // Camera, captions and score board
 const RX_=v=>v<2?-.35:L(XR,-.35,ss((v-21.2)/1.5));
-const RP={id:'R',n:7,k:1,path:v=>[RX_(v),ZP('R',v)]},MP={id:'M',n:10,k:0,path:v=>[XM,ZP('M',v)]};
+const RP={id:'R',hz:1.24,n:7,k:1,path:v=>[RX_(v),ZP('R',v)]},MP={id:'M',hz:1.24,n:10,k:0,path:v=>[XM,ZP('M',v)]};
 const mix=(a,b,u)=>a.map((q,i)=>L(q,b[i],u));
 // each shot: [until, fn(v,u,R,M) -> {c:[eye,look,zoom],roll,dof}]
-const HOOK=(R,a)=>({c:[[Math.sin(a)*4.9+R[0]*.6,.8,ZG-Math.cos(a)*4.6+.4],[R[0]*.45,2.12,ZG+.3],1330],roll:a*.06,dof:0});
+const HOOK=(R,a)=>({c:[[Math.sin(a)*4.9+R[0]*.6,.8,ZG-Math.cos(a)*4.6+.4],[R[0]*.45,2.2,ZG+.3],1390],roll:a*.06,dof:0});
 const SH=[
 [2.0,(v,u,R)=>HOOK(R,L(-.3,.34,ss(u)))],
 [2.75,(v,u,R)=>({c:[[0,2.6,R[1]+6],[0,1.4,R[1]-8],L(900,620,Math.sin(u*Math.PI))],roll:Math.sin(u*Math.PI*2)*.12})],
@@ -67,9 +67,9 @@ const CAP=[
 [21.2,22.85,1290,140,'#fff','THE LAST STEP','1,000 IS RIGHT THERE']];
 function caps(V){for(const[a,b,y,s,co,t,u]of CAP){if(V<a||V>b)continue;const e=V-a,k=1+.7*Math.exp(-e*15),o=1-ss((V-b+.12)/.12);g.save();g.globalAlpha=o;g.translate(540,y);g.rotate(-.025);g.scale(k,k);txt(t,0,0,s,co,30,880);g.restore();if(u&&e>.14){const q=ss((e-.14)/.14);g.save();g.globalAlpha=o*q;g.translate(540+(1-q)*200,y+s*.5+58);txt(u,0,0,74,'#fff',20,860);g.restore()}}
  const hook=V<2.0,last=V>TOTAL-1.75;
- if(hook||last){const e=hook?9:V-(TOTAL-1.75),k=1+.6*Math.exp(-e*12);g.save();g.translate(540,1310);g.scale(k,k);txt('8 GOALS LEFT',0,0,190,'#ffd84a',34,890);g.restore();
-  if(hook)txt(V<1.0?'RONALDO: 992 / 1,000':'BUT MESSI NEARLY CAUGHT HIM',540,1440,78,'#fff',20,880);else if(e>.35)txt('WHEN DOES HE HIT 1,000?',540,1440,78,'#fff',20,880)}
- if(last)txt('Goals: club + country, 24 Dec 2026. Counts vary by source.',540,1512,28,'rgba(255,255,255,.85)',6);else txt('@Velox90',540,1512,34,'rgba(255,255,255,.75)')}
+ if(hook||last){const e=hook?9:V-(TOTAL-1.75),k=1+.6*Math.exp(-e*12);g.save();g.translate(540,1345);g.scale(k,k);txt('8 GOALS LEFT',0,0,190,'#ffd84a',34,890);g.restore();
+  if(hook)txt(V<1.0?'RONALDO: 992 / 1,000':'BUT MESSI NEARLY CAUGHT HIM',540,1468,78,'#fff',20,880);else if(e>.35)txt('WHEN DOES HE HIT 1,000?',540,1468,78,'#fff',20,880)}
+ if(last)txt('Goals: club + country, 24 Dec 2026. Counts vary by source.',540,1530,28,'rgba(255,255,255,.85)',6);else txt('@Velox90',540,1512,34,'rgba(255,255,255,.75)')}
 function tape(V){const u=(V-2)/.75;if(u<0||u>1)return;const s=Math.sin(u*Math.PI);g.save();for(let i=0;i<26;i++){const y=hsh(i,Math.floor(V*60))*H,h=6+hsh(i,2)*46;g.drawImage(AC,0,y,W,h,(hsh(i,Math.floor(V*60),3)-.5)*170*s,y,W,h)}g.fillStyle=`rgba(20,30,90,${.25*s})`;g.fillRect(0,0,W,H);g.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=8)g.fillRect(0,y,W,3);g.restore();txt('◀◀ REWIND',540,930,170,'#fff',28)}
 const AC=mkc(W,H),AX=AC.getContext('2d'),MG=g;
 window.META=()=>({total:TOTAL,walls:WALL,cuts:CUT,caps:CAP.map(c=>c[0])});
@@ -77,4 +77,4 @@ window.draw=(V,sub=3)=>{const seg=x=>CUT.findIndex(c=>x<c);for(let k=0;k<sub;k++
  for(const q of CUT){const d=V-q;if(q>2.8&&d>-.1&&d<.1){const s=1-Math.abs(d)/.1;MG.setTransform(1,0,0,1,0,0);MG.drawImage(AC,0,0);const n=10;for(let k=0;k<n;k++){AX.globalAlpha=1/(k+1);const x=(d<0?1:-1)*s*s*420+(k/n-.5)*s*560;for(const o of[-W,0,W])AX.drawImage(c,x+o,0)}AX.globalAlpha=1}}
  for(const w of WALL){const d=V-w.t;if(d>=0&&d<.09&&V>2.8){g.fillStyle=`rgba(255,255,255,${(w.n==500||w.n==900?.8:.3)*(1-d/.09)})`;g.fillRect(0,0,W,H)}}
  tape(V);{const b=V<2?0:V<2.75?ss((V-2)/.3):1-ss((V-22.95)/.3);if(b>0){g.save();g.translate(0,-(1-b)*400);board(V);g.restore()}}caps(V);return AC.toDataURL('image/jpeg',.94)};
-window.sheet=()=>{g=MG;g.setTransform(1,0,0,1,0,0);g.fillStyle='#2c5a96';g.fillRect(0,0,W,H);['M','R'].forEach((id,k)=>[[0,0],[0,1],[.5,0],[0,2]].forEach(([w,m],i)=>face(id,280+(i%2)*520,260+k*960+(i>1)*470,190,w,m)));return c.toDataURL('image/jpeg',.92)};
+window.sheet=()=>{g=MG;g.setTransform(1,0,0,1,0,0);g.fillStyle='#2c5a96';g.fillRect(0,0,W,H);['M','R'].forEach((id,k)=>[[0,0],[0,1],[.5,0],[3.1,0]].forEach(([w,m],i)=>face(id,280+(i%2)*520,260+k*960+(i>1)*470,190,w,m)));return c.toDataURL('image/jpeg',.92)};

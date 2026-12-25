@@ -22,7 +22,7 @@ M:{chin:1.74,skin:'#f0b98f',sh:'#c97f56',hi:'#ffdcbb',line:'#5a2c1c',hair:'#4a2f
  face:[[.97,-.75],[.99,-.2],[.97,.35],[.91,.85],[.77,1.28],[.48,1.63],[.2,1.75]],
  brow:[[.14,-.12],[.4,-.23],[.7,-.27],[.95,-.12],[.7,-.15],[.4,-.09],[.16,.0]],
  eye:[.46,.09,.205,.085,.02],nose:[.23,.72,.13],mouth:[.33,1.14,.05,.085],ear:[.23,.39,.17]},
-R:{chin:1.8,skin:'#d99a66',sh:'#a5622f',hi:'#f8c998',line:'#4a2314',hair:'#121017',hh:'#55525f',lip:'#bb6a5a',iris:'#6b4422',cheek:1,cleft:1,
+R:{chin:1.76,skin:'#d99a66',sh:'#a5622f',hi:'#f8c998',line:'#4a2314',hair:'#121017',hh:'#55525f',lip:'#bb6a5a',iris:'#6b4422',cheek:1,cleft:1,
  face:[[.95,-.75],[.97,-.2],[.96,.3],[.94,.85],[.86,1.26],[.56,1.68],[.27,1.82]],
  brow:[[.16,-.19],[.42,-.3],[.72,-.34],[.98,-.12],[.72,-.21],[.42,-.17],[.18,-.08]],
  eye:[.46,.08,.225,.095,.045],nose:[.21,.7,.1],mouth:[.38,1.12,.06,.095],ear:[.2,.35,.12]},
@@ -149,7 +149,7 @@ function back(id,q,N){const I=C[id],cv=document.createElement('canvas');cv.width
 const cache={};
 return{ID:C,make,has:id=>id in C,draw(g,id,x,y,R,yaw,mood,rot=0){
  yaw=Math.atan2(Math.sin(yaw),Math.cos(yaw));const a=Math.abs(yaw);const bk=a>1.7;
- const q=bk?Math.round(yaw*8)/8:Math.round(Math.sign(yaw)*Math.min(a,.65)*20)/20,N=R>150?1000:R>60?520:280,k=id+q+(bk?'b':mood)+N;const im=cache[k]||(cache[k]=bk?back(id,q,N):make(id,q,mood,N));
+ const q=bk?Math.round(yaw*8)/8:Math.round(Math.sign(yaw)*Math.min(a,.65)*20)/20,N=R>150?1000:R>60?520:280,k=id+q+(bk?'b':mood)+N;const im=cache[k]||(cache[k]=bk?(H4.altBack&&H4.altBack[id]||back)(id,q,N):(H4.alt&&H4.alt[id]||make)(id,q,mood,N));
  const u=1.14*R/1.72,s=u/.24;g.save();g.translate(x,y);g.rotate(rot);g.drawImage(im,-s/2,-s/2+(1.14*R-C[id].chin*u),s,s);g.restore()}}})();
 const O='#10131c';
 // ---------- caricature heads, yaw 0 = looking at camera

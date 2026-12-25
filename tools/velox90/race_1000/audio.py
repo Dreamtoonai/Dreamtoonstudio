@@ -54,7 +54,11 @@ def whoosh(at,d,g,p=0):
 def heart(at,g=1):
     u=U(.2)
     for o,v in((0,1),(.17,.75)):put(fx,at+o,np.sin(2*np.pi*(50*u+1.2*(1-np.exp(-u*30))))*np.exp(-u*17),.75*g*v)
-hit(0,1);heart(.45);heart(1.05);heart(1.6,.8)
+hit(0,1.1);hit(.95,1);whoosh(.95,.4,.35);hit(1.6,.7);riser(1.25,1.97,.55)
+for k in range(1,6):                      # beat from the first second
+    s=A-k*B;put(mus,s,KICK,.6);put(mus,s+B/2,HAT,.1)
+    if k%2:put(mus,s,CLAP,.22)
+    for q in range(1,4):u=U(B/4);put(mus,s+q*B/4,np.tanh(2.5*np.sin(2*np.pi*55*u)+.8*np.sin(2*np.pi*110*u))*np.minimum(1,u/.004)*np.exp(-u*5),.22)
 # tape rewind
 u=U(.78);d=.78;put(fx,1.97,np.sin(2*np.pi*(500*u+1500*np.sin(np.pi*u/d)*u))*np.sign(np.sin(2*np.pi*27*u))*np.sin(np.pi*u/d),.13);put(fx,1.97,nm(bp(nz(d),900,7000))*np.sin(np.pi*u/d)*(.6+.4*np.sin(2*np.pi*31*u)),.2)
 hit(2.75,.8);hit(3.7,.6);hit(8.2,.9);hit(FZ0,1);hit(FZ1,1.1);heart(FZ0+.2,1.1);heart(FZ0+.6,1.1)

@@ -3,9 +3,11 @@ const RX_=v=>v<2?-.35:L(XR,-.35,ss((v-21.2)/1.5));
 const RP={id:'R',hz:1.24,n:7,k:1,path:v=>[RX_(v),ZP('R',v)]},MP={id:'M',hz:1.24,n:10,k:0,path:v=>[XM,ZP('M',v)]};
 const mix=(a,b,u)=>a.map((q,i)=>L(q,b[i],u));
 // each shot: [until, fn(v,u,R,M) -> {c:[eye,look,zoom],roll,dof}]
+const HK=.95; // the opening face-off lasts this long
 const HOOK=(R,a)=>({c:[[Math.sin(a)*4.9+R[0]*.6,.8,ZG-Math.cos(a)*4.6+.4],[R[0]*.45,2.2,ZG+.3],1390],roll:a*.06,dof:0});
 const SH=[
-[2.0,(v,u,R)=>HOOK(R,L(-.3,.34,ss(u)))],
+[HK,(v,u,R)=>HOOK(R,L(-.3,.0,u))],
+[2.0,(v,u,R)=>{const q=1-(1-u)**2.2,a=L(-.75,.12,q),d=L(5.2,2.35,q);return{c:[[Math.sin(a)*d+R[0]*.7,L(.55,1.75,q),ZG-Math.cos(a)*d+.75],[R[0]*.95,L(1.9,2.3,q),R[1]],1180],roll:L(-.16,.04,q),dof:0}}],
 [2.75,(v,u,R)=>({c:[[0,2.6,R[1]+6],[0,1.4,R[1]-8],L(900,620,Math.sin(u*Math.PI))],roll:Math.sin(u*Math.PI*2)*.12})],
 [3.75,(v,u,R)=>({c:[[XR+L(1.5,2.3,u),L(.55,1.0,u),R[1]+L(3.0,2.2,u)],[XR+.15,1.15,R[1]-1.2],1050],roll:L(.08,-.02,u)})],
 [WALL[0].t+.42,(v,u,R,M)=>({c:[[L(1.0,-.3,u),L(1.2,1.5,u),R[1]-L(3.4,4.4,u)],[L(.1,-.2,u),1.15,L(R[1],M[1],.35)],L(1150,1000,u)],roll:L(-.05,.03,u)})],
@@ -68,15 +70,31 @@ const CAP=[
 [WALL[8].t+.03,20.95,1290,190,'#ffd84a','900!','SEPTEMBER 2024'],
 [21.2,22.85,1290,140,'#fff','THE LAST STEP','1,000 IS RIGHT THERE']];
 function caps(V){for(const[a,b,y,s,co,t,u]of CAP){if(V<a||V>b)continue;const e=V-a,k=1+.7*Math.exp(-e*15),o=1-ss((V-b+.12)/.12);g.save();g.globalAlpha=o;g.translate(540,y);g.rotate(-.025);g.scale(k,k);txt(t,0,0,s,co,30,880);g.restore();if(u&&e>.14){const q=ss((e-.14)/.14);g.save();g.globalAlpha=o*q;g.translate(540+(1-q)*200,y+s*.5+58);txt(u,0,0,74,'#fff',20,860);g.restore()}}
- const hook=V<2.0,last=V>TOTAL-1.75;
+ const hook=0,last=V>TOTAL-1.75;
  if(hook||last){const e=hook?9:V-(TOTAL-1.75),k=1+.6*Math.exp(-e*12);g.save();g.translate(540,1345);g.scale(k,k);txt('8 GOALS LEFT',0,0,190,'#ffd84a',34,890);g.restore();
   if(hook)txt(V<1.0?'RONALDO: 992 / 1,000':'BUT MESSI NEARLY CAUGHT HIM',540,1468,78,'#fff',20,880);else if(e>.35)txt('WHEN DOES HE HIT 1,000?',540,1468,78,'#fff',20,880)}
- if(last)txt('Goals: club + country, 24 Dec 2026. Counts vary by source.',540,1530,28,'rgba(255,255,255,.85)',6);else txt('@Velox90',540,hook?1562:1512,34,'rgba(255,255,255,.75)')}
+ if(last)txt('Goals: club + country, 24 Dec 2026. Counts vary by source.',540,1530,28,'rgba(255,255,255,.85)',6);else if(V>2.75)txt('@Velox90',540,1512,34,'rgba(255,255,255,.75)')}
+// opening: both faces fill the screen from the very first frame
+function faceoff(V){if(V>=HK)return;const e=Math.exp(-V*11),z=1+.2*e+V*.07,sh=22*Math.exp(-V*7),jx=Math.sin(V*95)*sh,jy=Math.cos(V*83)*sh,out=ss((V-HK+.13)/.13);
+ g.save();g.setTransform(1,0,0,1,0,0);
+ const half=(up,c1,c2,cx,cy)=>{g.save();g.translate(0,(up?-1:1)*out*1130);g.beginPath();if(up){g.moveTo(0,0);g.lineTo(W,0);g.lineTo(W,820);g.lineTo(0,1040)}else{g.moveTo(0,1040);g.lineTo(W,820);g.lineTo(W,H);g.lineTo(0,H)}g.clip();
+  const G=g.createRadialGradient(cx,cy,60,cx,cy,1050);G.addColorStop(0,c1);G.addColorStop(1,c2);g.fillStyle=G;g.fillRect(0,-1200,W,H+2400);
+  g.globalCompositeOperation='screen';for(let i=0;i<34;i++){const a=i*.185+hsh(i,Math.floor(V*24))*.12,r0=330+hsh(i,3)*160,w=.012+hsh(i,Math.floor(V*24),4)*.03;g.fillStyle=`rgba(255,255,255,${.1+.2*hsh(i,7)})`;g.beginPath();g.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);g.lineTo(cx+Math.cos(a-w)*1700,cy+Math.sin(a-w)*1700);g.lineTo(cx+Math.cos(a+w)*1700,cy+Math.sin(a+w)*1700);g.fill()}g.restore()};
+ half(1,'#ff5a4e','#7a0718',735,470);half(0,'#5cc8ff','#0b2f86',345,1370);
+ const hd=(id,x,y,yaw,m,s)=>{g.save();g.beginPath();if(id=='R'){g.rect(-200,-900,W+400,1870)}else g.rect(-200,820,W+400,1700);g.clip();face(id,x+jx+s*e*30,y+jy+(id=='R'?-1:1)*out*1130,285*z,yaw,m,s*.05);g.restore()};
+ hd('M',330,1395,.3,V>.42?1:0,-1);hd('R',745,505,-.3,V>.42?1:0,1);
+ const o=(id)=>(id=='R'?-1:1)*out*1130;
+ txt('992',285+jx-e*30,520+o('R'),290,'#fff',40,480);txt('RONALDO',285+jx-e*30,330+o('R'),92,'#ffe1dc',22,440);
+ txt('937',765+jx+e*30,1400+o('M'),270,'#fff',40,420);txt('MESSI',765+jx+e*30,1215+o('M'),92,'#dff3ff',22,380);
+ g.globalAlpha=1-out;g.save();g.translate(540,930);g.rotate(-.2);g.scale(1+.12*e,1+.12*e);g.fillStyle='#0a0930';g.fillRect(-900,-92,1800,184);g.fillStyle='#ffd84a';g.fillRect(-900,-92,1800,10);g.fillRect(-900,82,1800,10);txt('RACE TO 1,000',0,4,150,'#ffd84a',0,980);g.restore();
+ if(V<.07){g.globalAlpha=.55*(1-V/.07)*(V>0?1:0);g.fillStyle='#fff';g.fillRect(0,0,W,H)}g.restore()}
+function hookText(V){if(V<HK||V>2.75)return;const say=(t,y,s,co,a,b)=>{if(V<a||V>b)return;const q=V-a,k=1+.8*Math.exp(-q*16),o=1-ss((V-b+.1)/.1);g.save();g.globalAlpha=o;g.translate(540,y);g.rotate(-.03);g.scale(k,k);txt(t,0,0,s,co,34,900);g.restore()};
+ say('8 GOALS LEFT',1330,190,'#ffd84a',HK,1.5);say('BUT LOOK WHAT',1290,150,'#fff',1.52,2.75);say('MESSI DID...',1455,190,'#5cc4ff',1.6,2.75)}
 function tape(V){const u=(V-2)/.75;if(u<0||u>1)return;const s=Math.sin(u*Math.PI);g.save();for(let i=0;i<26;i++){const y=hsh(i,Math.floor(V*60))*H,h=6+hsh(i,2)*46;g.drawImage(AC,0,y,W,h,(hsh(i,Math.floor(V*60),3)-.5)*170*s,y,W,h)}g.fillStyle=`rgba(20,30,90,${.25*s})`;g.fillRect(0,0,W,H);g.fillStyle='rgba(0,0,0,.16)';for(let y=0;y<H;y+=8)g.fillRect(0,y,W,3);g.restore();txt('◀◀ REWIND',540,930,170,'#fff',28)}
 const AC=mkc(W,H),AX=AC.getContext('2d'),MG=g;
 window.META=()=>({total:TOTAL,walls:WALL,cuts:CUT,caps:CAP.map(c=>c[0])});
-window.draw=(V,sub=3)=>{const seg=x=>CUT.findIndex(c=>x<c);for(let k=0;k<sub;k++){g=MG;const vv=V+k/(60*sub),u=seg(vv)==seg(V)&&vv<TOTAL?vv:V;MG.save();film(u);MG.restore();AX.globalAlpha=1/(k+1);AX.drawImage(c,0,0)}AX.globalAlpha=1;g=AX;
+window.draw=(V,sub=3)=>{const seg=x=>CUT.findIndex(c=>x<c);if(V<HK-.14)sub=1;for(let k=0;k<sub;k++){g=MG;const vv=V+k/(60*sub),u=seg(vv)==seg(V)&&vv<TOTAL?vv:V;MG.save();film(u);MG.restore();AX.globalAlpha=1/(k+1);AX.drawImage(c,0,0)}AX.globalAlpha=1;g=AX;
  for(const q of CUT){const d=V-q;if(q>2.8&&d>-.1&&d<.1){const s=1-Math.abs(d)/.1;MG.setTransform(1,0,0,1,0,0);MG.drawImage(AC,0,0);const n=10;for(let k=0;k<n;k++){AX.globalAlpha=1/(k+1);const x=(d<0?1:-1)*s*s*420+(k/n-.5)*s*560;for(const o of[-W,0,W])AX.drawImage(c,x+o,0)}AX.globalAlpha=1}}
  for(const w of WALL){const d=V-w.t;if(d>=0&&d<.09&&V>2.8){g.fillStyle=`rgba(255,255,255,${(w.n==500||w.n==900?.8:.3)*(1-d/.09)})`;g.fillRect(0,0,W,H)}}
- tape(V);{const b=V<2?0:V<2.75?ss((V-2)/.3):1-ss((V-22.95)/.3);if(b>0){g.save();g.translate(0,-(1-b)*400);board(V);g.restore()}}caps(V);return AC.toDataURL('image/jpeg',.94)};
+ tape(V);faceoff(V);hookText(V);{const b=V<2?0:V<2.75?ss((V-2)/.3):1-ss((V-22.95)/.3);if(b>0){g.save();g.translate(0,-(1-b)*400);board(V);g.restore()}}caps(V);return AC.toDataURL('image/jpeg',.94)};
 window.sheet=()=>{g=MG;g.setTransform(1,0,0,1,0,0);g.fillStyle='#2c5a96';g.fillRect(0,0,W,H);['M','R'].forEach((id,k)=>[[0,0],[0,1],[.5,0],[3.1,0]].forEach(([w,m],i)=>face(id,280+(i%2)*520,260+k*960+(i>1)*470,190,w,m)));return c.toDataURL('image/jpeg',.92)};

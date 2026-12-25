@@ -22,16 +22,19 @@ function player(pl,t,o={}){
  const M=(R,U,F)=>{R*=BD[0];U*=BD[0];F*=BD[0];let u,ff,rr=R;if(bk){const an=-bk*(t<pl.bike[1]?1.75:1.5),c=Math.cos(an),n=Math.sin(an);const drop=t>1.75?ss((t-1.75)/.25)*.62:0;u=hipY+bikeUp-drop+U*c-F*n;ff=F*c+U*n}
   else{const ln=run*.16-slide*.9;ff=F+U*Math.sin(ln);u=hipY+U*Math.cos(ln)}
   if(dive){const s=(S.to[0]-a[0])*r[0]>0?1:-1,an=dive*1.3,c=Math.cos(an),n=Math.sin(an),q=rr*s,u2=u*c-q*n;rr=(q*c+u*n)*s;u=u2+Math.sin(cl((t-S.tg+.5)/.8)*Math.PI)*.85+.2*dive}
-  u+=(BD[0]-1)*.93*(1-dive);return[a[0]+r[0]*rr+f[0]*ff,Math.max(.05,u),a[1]+r[2]*rr+f[2]*ff]};
- const sh=P([a[0],0,a[1]]);if(!sh)return;const Z=sh[2],lw=Math.max(1.6,Z*.02);
- {const gs=g;if(g===LX)g=LMAIN;for(const[dx,al,w]of[[0,.38,1],[-.28,.16,1.25],[.28,.16,1.25]]){g.fillStyle=`rgba(0,25,8,${al})`;g.beginPath();g.ellipse(sh[0]+dx*Z,sh[1],Z*(.34+dive*.5)*w,Z*.1,0,0,7);g.fill()}g=gs}
+  u+=(BD[0]-1)*.93*(1-dive);return[a[0]+r[0]*rr+f[0]*ff,o.sky?u:Math.max(.05,u),a[1]+r[2]*rr+f[2]*ff]};
+ // world point -> the local units of M (only for poses with o.hand / o.foot)
+ const inv=w=>{const x=w[0]-a[0],z=w[2]-a[1];return[(x*r[0]+z*r[2])/BD[0],(w[1]-hipY-(BD[0]-1)*.93)/BD[0],(x*f[0]+z*f[2])/BD[0]]};
+ const ik=(A,T,l1,l2,bend)=>{let d=T.map((v,i)=>v-A[i]),m=Math.hypot(...d)||1e-6;const mx=(l1+l2)*.995;if(m>mx){T=A.map((v,i)=>v+d[i]/m*mx);m=mx;d=T.map((v,i)=>v-A[i])}const n=d.map(v=>v/m),q=(l1*l1-l2*l2+m*m)/(2*m),h=Math.sqrt(Math.max(0,l1*l1-q*q)),k=bend[0]*n[0]+bend[1]*n[1]+bend[2]*n[2];let b=bend.map((v,i)=>v-n[i]*k);const bm=Math.hypot(...b)||1;b=b.map(v=>v/bm);return[A.map((v,i)=>v+n[i]*q+b[i]*h),T]};
+ const sh=P([a[0],o.sky?hipY:0,a[1]]);if(!sh)return;const Z=sh[2],lw=Math.max(1.6,Z*.02);
+ if(!o.sky){const gs=g;if(g===LX)g=LMAIN;for(const[dx,al,w]of[[0,.38,1],[-.28,.16,1.25],[.28,.16,1.25]]){g.fillStyle=`rgba(0,25,8,${al})`;g.beginPath();g.ellipse(sh[0]+dx*Z,sh[1],Z*(.34+dive*.5)*w,Z*.1,0,0,7);g.fill()}g=gs}
  let kick=null;const kk=pl===S.pl[0]&&S.kick&&!o.at?S.kick[0]:pl.kick;if(kk&&!o.at&&t>kk-.28&&t<kk+.4)kick=t<kk?L(0,-1.15,ss((t-kk+.28)/.18))+(t>kk-.1?L(0,1.9,(t-kk+.1)/.1):0):1.2*(1-ss((t-kk)/.4));
- const leg=s=>{let th=Math.sin(ph+(s>0?0:Math.PI))*.95*run,kn=(.25+.95*Math.max(0,Math.cos(ph+(s>0?0:Math.PI))))*run+.08,sp=o.stance?s*.16:0;
+ const leg=s=>{if(o.foot){const A=[s*.1,0,0],[k,q]=ik(A,inv(o.foot(s)),.46,.45,[s*.75,.1,1]);return[M(...A),M(...k),M(...q),M(q[0]+s*.05,q[1]-.045,q[2]+.17)]}let th=Math.sin(ph+(s>0?0:Math.PI))*.95*run,kn=(.25+.95*Math.max(0,Math.cos(ph+(s>0?0:Math.PI))))*run+.08,sp=o.stance?s*.16:0;
   if(kick!==null&&s>0){th=kick;kn=kick<0?1.1:.1}if(slide){th=L(th,s>0?1.45:.9,slide);kn=L(kn,s>0?.05:1.2,slide)}if(dive){th=L(th,s>0?.4:-.2,dive);kn=.6}
   if(air&&!o.at){th=s>0?-.25:.15;kn=s>0?1.1:.7}
   if(bk){const u=(t-pl.bike[0])/(1.45-pl.bike[0]);th=s>0?L(-.3,1.5,ss((u-.45)/.55)):L(1.5,.3,ss((u-.35)/.6));kn=s>0?L(1.3,.05,ss((u-.5)/.45)):.6;if(t>1.9){th=.7;kn=1}}
   const k=[s*.12+sp*.5,-Math.cos(th)*.46,Math.sin(th)*.46],q=[s*.115+sp,k[1]-Math.cos(th-kn)*.45,k[2]+Math.sin(th-kn)*.45];return[M(s*.1,0,0),M(...k),M(...q),M(q[0]+(o.stance?s*.05:0),q[1]-.025,q[2]+.17)]};
- const arm=s=>{const th=-Math.sin(ph+(s>0?0:Math.PI))*.85*run,m=(x,y,u)=>x.map((v,i)=>L(v,y[i],u));let e=[s*.34,.52-Math.cos(th)*.3,Math.sin(th)*.29],h=[s*(.36-.08*run),e[1]-.25*(1-run)+.06*run,e[2]+.25*run+.05];
+ const arm=s=>{if(o.hand){const A=[s*.235*BD[1]/BD[0],.51,0],[k,q]=ik(A,inv(o.hand(s)),.3,.29,o.elbow||[s,-.55,.1]);return[M(...A),M(...k),M(...q)]}const th=-Math.sin(ph+(s>0?0:Math.PI))*.85*run,m=(x,y,u)=>x.map((v,i)=>L(v,y[i],u));let e=[s*.34,.52-Math.cos(th)*.3,Math.sin(th)*.29],h=[s*(.36-.08*run),e[1]-.25*(1-run)+.06*run,e[2]+.25*run+.05];
   const to=(E,Hh,u)=>{e=m(e,E,u);h=m(h,Hh,u)};
   if(pl.wall&&!o.at)to([s*.36,.2,.15],[s*.07,-.02,.24],1);if(air&&!pl.wall&&!o.wide)to([s*.55,.6,-.1],[s*.75,.75,.05],1);if(bk)to([s*.6,.35,-.1],[s*.85,.15,-.2],bk);if(dive)to([s*.3,.8,.05],[s*.2,1.15,.05],dive);if(spread)to([s*.6,.5,.1],[s*.95,.6,.15],spread);
   if(o.up)to([s*.4,.76,.05],[s*.36,1.05,.1],o.up);if(o.wide)to([s*.54,.6,0],[s*.86,.72,.06],o.wide);if(o.siu)to([s*.44,.26,-.1],[s*.62,.03,-.2],o.siu);if(o.hips)to([s*.5,.27,-.08],[s*.235,.05,-.0],o.hips);
@@ -84,13 +87,13 @@ function player(pl,t,o={}){
   ink([B_(-.045,.045),B_(-.005,.052),B_(.03,.044)],.01,O);
   // shorts leg with hem and fold
   limb([[q[0],.122*mu],[L3(q[0],k,.35),.13*mu],[L3(q[0],k,.7),.13*mu]],so,1);band(q[0],k,.7,.128*mu,.05,so=='#ffffff'||so=='#f7f8fb'?'#c8d0e2':sh_(so,.25));ink([V(L3(q[0],k,.12),r,s*.05),L3(q[0],k,.36),V(L3(q[0],k,.6),r,s*.05)],.009,'rgba(8,14,44,.3)')};
- const da=s=>{const q=arm(s),e=q[1],h=q[2],gl_=pl.k>1,ua=nz(df(e,q[0])),fa=nz(df(h,e));
+ const da=s=>{const q=arm(s),e=q[1],h=q[2],gl_=pl.k>1,ua=nz(df(e,q[0])),fa=nz(df(h,e));if(o.part=='top'){hand(e,h,s,o.grip?o.grip(s):.12,D.s,1.12);if(star&&s<0)band(e,h,.95,.034,.09,'#ffffff');return}
   // the whole arm in one piece: biceps, elbow, forearm, wrist
   const el=nz(V(ua,fa,-1)),bend=1-dt3(ua,fa);
   multi([[[q[0],.076*mu],[L3(q[0],e,.35),.066*mu],[V(L3(q[0],e,.62),el,-.008*Math.min(1,bend*3)),.067*mu],[L3(q[0],e,.86),.052*mu],[V(e,el,.006*Math.min(1,bend*3)),.049*mu],[L3(e,h,.22),.057*mu],[L3(e,h,.45),.05*mu],[L3(e,h,.8),.034],[h,.031]]],D.s);
   if(bend>.12)ink([V(L3(e,h,.1),el,-.034),V(e,el,-.012),V(L3(q[0],e,.9),el,-.036)],.009,crease);else ink([V(e,r,-.022),V(e,fa,.012),V(e,r,.022)],.007,crease);
   ink([V(L3(e,h,.18),el,.03),L3(e,h,.38),L3(e,h,.62)],.006,'rgba(60,20,10,.28)');
-  const op=gl_?1:o.up?.95:o.wide?1:o.hips?.25:air?.75:pl.wall&&!o.at?.1:.12;
+  const op=o.grip?o.grip(s):gl_?1:o.up?.95:o.wide?1:o.hips?.25:air?.75:pl.wall&&!o.at?.1:.12;
   if(gl_)multi([[[L3(e,h,.82),.044],[h,.043]]],'#e8edf7');
   hand(e,h,s,op,gl_?'#ffffff':D.s,gl_?1.5:1.12);
   if(star&&s<0)band(e,h,.95,.034,.09,'#ffffff');
@@ -123,7 +126,8 @@ function player(pl,t,o={}){
   const cp=at(6,0),cq=wrap(0)[0]*tr[6][2]*.5;if(fc>-.2){g.fillStyle=sh_h2(D.s);g.beginPath();g.ellipse(cp[0]-nr[0]*0,cp[1],tr[6][2]*.95,Z*.055,Math.atan2(nr[1],nr[0]),0,7);g.fill()}
   g.strokeStyle=O;g.lineWidth=Z*.032+lw;g.beginPath();g.ellipse(cp[0],cp[1],tr[6][2]*.98,Z*.045,Math.atan2(nr[1],nr[0]),fc>-.2?0:Math.PI,fc>-.2?Math.PI:Math.PI*2);g.stroke();g.strokeStyle=kt==0?'#ffffff':kt==8?'#0c7a43':sh_h(jr);g.lineWidth=Z*.03;g.stroke()};
  const drawHead=()=>{const hp=P(M(0,pl.id=='H'?.915:star?.94:.93,.04)),np=P(M(0,.6,0));if(!hp||!np)return;
-  const hz=pl.hz||1,hR=Z*(star?.295:.195);face(pl.id,hp[0]+(hp[0]-np[0])/(Math.hypot(hp[0]-np[0],hp[1]-np[1])||1)*hR*(hz-1)*.95,hp[1]+(hp[1]-np[1])/(Math.hypot(hp[0]-np[0],hp[1]-np[1])||1)*hR*(hz-1)*.95,hR*hz,Math.atan2(sd,fc),o.mood??(t>S.tg+.05?((pl.k==0)==(S.w=='M')&&pl.k<2?1:2):0),Math.atan2(hp[1]-np[1],hp[0]-np[0])+Math.PI/2)};
- da(-near);dl(-near);dl(near);drawTorso();
+  const hz=pl.hz||1,hR=Z*(star?.295:.195);face(pl.id,hp[0]+(hp[0]-np[0])/(Math.hypot(hp[0]-np[0],hp[1]-np[1])||1)*hR*(hz-1)*.95,hp[1]+(hp[1]-np[1])/(Math.hypot(hp[0]-np[0],hp[1]-np[1])||1)*hR*(hz-1)*.95,hR*hz,Math.atan2(sd,fc)+(o.hyaw||0),o.mood??(t>S.tg+.05?((pl.k==0)==(S.w=='M')&&pl.k<2?1:2):0),Math.atan2(hp[1]-np[1],hp[0]-np[0])+Math.PI/2+(o.tilt||0))};
+ if(o.part=='top'){da(-near);da(near);drawHead();return}
+ da(-near);dl(-near);dl(near);drawTorso();if(o.part=='body'){da(near);return}
  if(o.up){drawHead();da(near)}else{da(near);drawHead()}
 }

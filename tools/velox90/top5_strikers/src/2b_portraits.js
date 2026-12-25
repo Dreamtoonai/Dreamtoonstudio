@@ -12,10 +12,10 @@ R:{skin:'#e2a673',mid:'#c17c48',deep:'#7a4220',hi:'#fbcf9f',line:'#3a1a0d',lip:'
  brow:[[.15,-.085],[.17,-.15],[.42,-.245],[.69,-.33],[.96,-.1],[.71,-.24],[.42,-.155],[.21,-.075]]}};
 const ss=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
 return Object.fromEntries(['M','R'].map(id=>[id,(_,yaw,mood,N)=>{
- const I=D[id],M=id=='M',cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d'),U=N*.24,sn=Math.sin(yaw),cs=Math.cos(yaw),as=Math.abs(sn),side=sn>=0?-1:1,joy=mood==1;
+ const I=D[id],M=id=='M',cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d'),U=N*.24,sn=Math.sin(yaw),cs=Math.cos(yaw),as=Math.abs(sn),side=sn>=0?-1:1,joy=mood==1,fear=mood==3||mood==4||mood==7,gz=mood==4?.55:mood==7?-.55:mood==5?-.5:mood==6?.6:0; // 3 scared, 4 scared looking down, 5 looks up, 6 looks down
  let seed=id.charCodeAt(0)*91;const rn=()=>(seed=(seed*16807)%2147483647)/2147483647;
  c.translate(N/2,N*.5);c.scale(U,U);c.lineJoin=c.lineCap='round';
- const jy=y=>joy&&y>.95?.09*Math.min(1,(y-.95)/.4):0;
+ const jy=y=>fear&&y>.95?.2*Math.min(1,(y-.95)/.4):joy&&y>.95?.09*Math.min(1,(y-.95)/.4):0;
  const f=(x,y,d=0)=>{const z=Math.sqrt(Math.max(.05,1.12-x*x))*.95+d;return[x*cs+z*sn*.8,y+jy(y)]};
  const s=(x,y)=>{const k=Math.max(0,Math.min(1,(y+.3)/1.7));return[x*(1-.05*as)+sn*.5*k,y+jy(y)]};
  const h=(x,y)=>[x*(1-.04*as)-sn*.2*Math.max(0,-y-.7),y],hl=(x,y)=>[f(x,y)[0]*.95,y];
@@ -80,22 +80,23 @@ return Object.fromEntries(['M','R'].map(id=>[id,(_,yaw,mood,N)=>{
   sm([f(-n*.25,y+.055,.22),f(0,y+.095,.28),f(n*.25,y+.055,.22)],false);st(I.line,.022,.7);
   if(as>.3){const k=Math.sign(sn);sm([f(k*.09,-.08,.03),f(k*.07,.2,.22),f(k*.09,y-.1,.38)],false);st(I.line,.022,.8)}}
  // ---- eyes
- const[ex,ey,ew,eh0,tilt]=I.eye,eh=eh0*(joy?.68:1);
+ const[ex,ey,ew,eh0,tilt]=I.eye,eh=eh0*(joy?.68:fear?(M?2.9:2.3):gz?1.25:1);
  two(k=>{const E=(a,b)=>f(k*(ex+a*ew),ey+b*eh-a*tilt),lid=[E(-1.02,.45),E(-.6,-.5),E(-.05,-.95),E(.55,-.7),E(1.05,.2)],low=[E(.6,.72),E(0,.95),E(-.6,.8)];
-  sm([...lid,...low]);fill('#efe4da');c.save();c.clip();const p=E(sn*.25,-.12),r=.092;
+  sm([...lid,...low]);fill('#efe4da');c.save();c.clip();const p=E(sn*.25,-.12+gz),r=fear?.062:.092;
   ell(p,r*(.6+.4*cs),r);fill(I.iris);c.beginPath();c.ellipse(p[0],p[1]+r*.3,r*.7,r*.5,0,0,7);fill(M?'#6e4128':'#8a5528',.7);ell(p,r*.5,r*.52);fill('#060304');
-  soft(.02,()=>{sm([E(-1.1,-1.5),E(1.1,-1.5),E(1.1,-.35),E(0,-.55),E(-1.1,-.2)]);fill('#1c0c08',.65)});c.restore();
+  if(!fear)soft(.02,()=>{sm([E(-1.1,-1.5),E(1.1,-1.5),E(1.1,-.35),E(0,-.55),E(-1.1,-.2)]);fill('#1c0c08',.65)});c.restore();
   ell([p[0]-.033,p[1]-.028],.02,.02);fill('#fff');
   sm(lid,false);st('#160a08',M?.04:.048);cur(E(.8,-.25),E(1.05,.0),E(1.2,.3),'#160a08',.03);sm(low,false);st(I.line,.016,.7);
   sm([E(-.95,-.45),E(-.4,-1.35),E(.25,-1.65),E(.85,-1.15),E(1.25,-.1)],false);st(I.line,.022,.85);
   sm([E(-.8,1.5),E(-.1,2.1),E(.75,1.55)],false);st(I.deep,.02,.55);if(joy||M){for(const q of[0,.7]){cur(E(1.2,.2+q),E(1.4,.1+q*1.6),E(1.58,.1+q*2.4),I.deep,.016,.5)}}
   // brows, hair by hair
-  const lift=joy?-.05:mood==2?.0:.012,B=I.brow.map(([x,y])=>{const inn=1-Math.min(1,(x-.12)/.45);return[x,y+lift+(mood==2?-.09*inn:0)]}),top=B.slice(0,5),bot=[B[0],B[7],B[6],B[5],B[4]],at=(L,x)=>{for(let i=1;i<L.length;i++)if(x<=L[i][0]||i==L.length-1){const u=(x-L[i-1][0])/(L[i][0]-L[i-1][0]||1);return L[i-1][1]+(L[i][1]-L[i-1][1])*Math.max(0,Math.min(1,u))}};
+  const lift=fear?-.17:joy?-.05:mood==2?.0:.012,B=I.brow.map(([x,y])=>{const inn=1-Math.min(1,(x-.12)/.45);return[x,y+lift+(mood==2?-.09*inn:fear?-.1*inn+.03:0)]}),top=B.slice(0,5),bot=[B[0],B[7],B[6],B[5],B[4]],at=(L,x)=>{for(let i=1;i<L.length;i++)if(x<=L[i][0]||i==L.length-1){const u=(x-L[i-1][0])/(L[i][0]-L[i-1][0]||1);return L[i-1][1]+(L[i][1]-L[i-1][1])*Math.max(0,Math.min(1,u))}};
   soft(M?.018:.008,()=>{sm(B.map(q=>f(k*q[0],q[1])));fill(I.bc,M?.8:.97)});
   for(let i=0;i<(M?130:120);i++){const x=.13+rn()*.72,a=at(top,x),b=at(bot,x),v=b+(a-b)*rn(),P=f(k*x,v+.02),Q=f(k*(x+.055+.02*rn()),v-.035+(x>.6?.05:0));cur(P,[(P[0]+Q[0])/2,P[1]-.03],Q,M?(rn()<.4?'#7d573f':'#3a251a'):(rn()<.25?'#4a3f3c':'#0c0808'),.015,.8)}});
  // ---- mouth
  {const[mw,my]=I.mouth,g0=y=>y-jy(y),m=(x,y)=>f(x,y);
- if(joy){const w=mw*1.3,o=M?.27:.31,up=[m(-w,my-.1),m(-w*.5,my-.035),m(0,my-.015),m(w*.5,my-.035),m(w,my-.1)],dn=[m(w*.74,my+o*.5),m(w*.35,my+o*.86),m(0,my+o*.95),m(-w*.35,my+o*.86),m(-w*.74,my+o*.5)];
+ if(fear){const w=mw*.86,o=.4,q=[m(-w,my+.1),m(-w*.7,my-.07),m(0,my-.1),m(w*.7,my-.07),m(w,my+.1),m(w*.8,my+o*.55),m(0,my+o*.72),m(-w*.8,my+o*.55)];sm(q.map(p=>[p[0],p[1]]));st(I.lip,.11);st(I.lipd,.02,.7);fill('#2c0709');c.save();sm(q);c.clip();ell(m(0,my+o*.78),w*.62,.13);fill('#b8505a');sm([m(-w,my-.2),m(w,my-.2),m(w*.9,my+.02),m(0,my+.035),m(-w*.9,my+.02)]);fill('#fbf7ef');c.restore();sm(q);st(I.line,.022)}
+ else if(joy){const w=mw*1.3,o=M?.27:.31,up=[m(-w,my-.1),m(-w*.5,my-.035),m(0,my-.015),m(w*.5,my-.035),m(w,my-.1)],dn=[m(w*.74,my+o*.5),m(w*.35,my+o*.86),m(0,my+o*.95),m(-w*.35,my+o*.86),m(-w*.74,my+o*.5)];
   sm([m(-w*1.03,my-.1),m(-w*.45,my-.1),m(-.05,my-.1),m(0,my-.085),m(.05,my-.1),m(w*.45,my-.1),m(w*1.03,my-.1),...dn.map(p=>[p[0]*1.0,p[1]+.075])]);fill(I.lip);st(I.lipd,.02,.8);
   sm([...up,...dn]);fill('#2c0709');c.save();c.clip();ell(m(0,my+o*1.0),w*.5,o*.3);fill('#b8505a');
   sm([m(-w*1.02,my-.16),m(0,my-.12),m(w*1.02,my-.16),m(w*.82,my+o*.22),m(w*.4,my+o*.5),m(0,my+o*.56),m(-w*.4,my+o*.5),m(-w*.82,my+o*.22)]);fill('#fbf7ef');

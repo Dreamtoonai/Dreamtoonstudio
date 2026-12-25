@@ -10,12 +10,12 @@ function ball(t){if(t>S.tg){const u=t-S.tg,z0=S.pl.length&&S.ball.at(-1)[4]?.at?
 const KT=[['#8fd0f7','#0f2f6e','#ffffff','#14264f','#ffffff'],['#d9202c','#ffffff','#0b7a43','#ffffff','#a3141d'],['#f5c231','#1b1b22','#1b1b22','#f5c231','#f5c231'],['#36c275','#0d1b14','#0d1b14','#36c275','#36c275'],['#f7f8fb','#1a2a55','#f7f8fb','','#f7f8fb'],['#d3202e','#ffffff','#d3202e','','#d3202e'],['#6fb7ea','#141a2c','#15182a','','#15182a'],['#d8202b','#ffffff','#ffffff','','#d8202b','#ffffff'],['#ffd92e','#0c7a43','#2458c4','','#ffffff'],['#39415a','#ffffff','#262c40','','#39415a']]; // shirt,num,shorts,?,socks
 function player(pl,t,o={}){
  const star=H4.has(pl.id),kt=pl.kt??pl.k;const a=o.at||pos(pl,t),b=o.at||pos(pl,t+.04);const vx=(b[0]-a[0])/.04,vz=(b[1]-a[1])/.04,sp=Math.hypot(vx,vz),B=o.at?[0,0,0]:ball(t);
- const BD=({N:[1,1.1,1.14],H:[1.06,1.04,1.02],L:[1.05,1.08,1.08],S:[1,1.06,1.08],Z:[1.03,1.05,1.04]})[pl.id]||[1,1,1];let hd=Math.atan2(vx,vz);const tb=Math.atan2(B[0]-a[0],B[2]-a[1]);if(sp<1.5||pl.k>1)hd=tb;if(pl.wall)hd=0;if(o.hd!==undefined)hd=o.hd;
+ const BD=({M:[.99,1.02,1.04],R:[1.05,1.09,1.12],N:[1,1.1,1.14],H:[1.06,1.04,1.02],L:[1.05,1.08,1.08],S:[1,1.06,1.08],Z:[1.03,1.05,1.04]})[pl.id]||[1,1,1];let hd=Math.atan2(vx,vz);const tb=Math.atan2(B[0]-a[0],B[2]-a[1]);if(sp<1.5||pl.k>1)hd=tb;if(pl.wall)hd=0;if(o.hd!==undefined)hd=o.hd;
  const j=pl.jump,hop=o.hop??(j&&t>j[0]&&t<j[1]?Math.sin((t-j[0])/(j[1]-j[0])*Math.PI)*j[2]:0),air=o.at?0:hop>.02?1:0;
  let bk=0;if(pl.bike&&!o.at){const u=(t-pl.bike[0])/(pl.bike[1]-pl.bike[0]);if(u>0)bk=u<1?ss(u/.42):1;hd=t>.8?L(Math.atan2(vx,vz),.15,ss((t-.7)/.3)):hd;if(t>.95)hd=.15}
  const bikeUp=bk&&t<pl.bike[1]?Math.sin(cl((t-pl.bike[0])/(pl.bike[1]-pl.bike[0]))*Math.PI)*.95:0;
- const f=[Math.sin(hd),0,Math.cos(hd)],r=[f[2],0,-f[0]],run=o.at?0:cl(sp/6)*(air||bk?0:1);
- const ph=pl.tab?pl.tab[cl(Math.round((t+1)*100),0,1100)|0]*1.75:0;
+ const f=[Math.sin(hd),0,Math.cos(hd)],r=[f[2],0,-f[0]],run=o.run??(o.at?0:cl(sp/6)*(air||bk?0:1));
+ const ph=o.ph??(pl.tab?pl.tab[cl(Math.round((t+1)*100),0,1100)|0]*1.75:0);
  const gk=pl.k>1&&!o.at,dive=gk?ss((t-(S.tg-.5))/.4)*(pl.rush?.0:1):0,spread=pl.rush?ss((t-1.7)/.25):0;
  const slide=pl.sl?ss((t-pl.sl+.15)/.2)*(1-ss((t-pl.sl-.7)/.3)):0;
  const bob=o.at?Math.sin(t*5+pl.n)*.012:Math.abs(Math.sin(ph))*.07*run,hipY=.95+bob+hop-slide*.55-(o.crouch||0)*.12;
@@ -33,7 +33,7 @@ function player(pl,t,o={}){
   const k=[s*.12+sp*.5,-Math.cos(th)*.46,Math.sin(th)*.46],q=[s*.115+sp,k[1]-Math.cos(th-kn)*.45,k[2]+Math.sin(th-kn)*.45];return[M(s*.1,0,0),M(...k),M(...q),M(q[0]+(o.stance?s*.05:0),q[1]-.025,q[2]+.17)]};
  const arm=s=>{const th=-Math.sin(ph+(s>0?0:Math.PI))*.85*run,m=(x,y,u)=>x.map((v,i)=>L(v,y[i],u));let e=[s*.34,.52-Math.cos(th)*.3,Math.sin(th)*.29],h=[s*(.36-.08*run),e[1]-.25*(1-run)+.06*run,e[2]+.25*run+.05];
   const to=(E,Hh,u)=>{e=m(e,E,u);h=m(h,Hh,u)};
-  if(pl.wall&&!o.at)to([s*.36,.2,.15],[s*.07,-.02,.24],1);if(air&&!pl.wall)to([s*.55,.6,-.1],[s*.75,.75,.05],1);if(bk)to([s*.6,.35,-.1],[s*.85,.15,-.2],bk);if(dive)to([s*.3,.8,.05],[s*.2,1.15,.05],dive);if(spread)to([s*.6,.5,.1],[s*.95,.6,.15],spread);
+  if(pl.wall&&!o.at)to([s*.36,.2,.15],[s*.07,-.02,.24],1);if(air&&!pl.wall&&!o.wide)to([s*.55,.6,-.1],[s*.75,.75,.05],1);if(bk)to([s*.6,.35,-.1],[s*.85,.15,-.2],bk);if(dive)to([s*.3,.8,.05],[s*.2,1.15,.05],dive);if(spread)to([s*.6,.5,.1],[s*.95,.6,.15],spread);
   if(o.up)to([s*.4,.76,.05],[s*.36,1.05,.1],o.up);if(o.wide)to([s*.54,.6,0],[s*.86,.72,.06],o.wide);if(o.siu)to([s*.44,.26,-.1],[s*.62,.03,-.2],o.siu);if(o.hips)to([s*.5,.27,-.08],[s*.235,.05,-.0],o.hips);
   return[M(s*.235*BD[1],.51,0),M(...e),M(...h)]};
  const [jr,nc,so,,sk,sl_]=KT[kt],jl=sl_||jr,D=HD[pl.id];g.lineCap=g.lineJoin='round';

@@ -69,7 +69,7 @@ for q in Q:
     blip(max(0,s),[84],.05,.1) if s>=0 else None
     for a,b,f,e in((0,.26,170,120),(.4,.62 if big else .8,120,200),(.62,q['s'],210,210)) if big else((0,.26,190,130),(.42,.8,130,210)):
         x,y=s+a*d,s+b*d
-        if y>.05 and x<D-.06:x=max(0,x);servo(x,min(y,D)-x,f,e,.07)
+        if b-a>.03 and y>.05 and x<D-.06:x=max(0,x);servo(x,min(y,D)-x,f,e,.07)
     if s+.3*d>0:clank(s+.3*d,.35)
     if q['r']=='miss':blip(s+d*.6,[52,47],.06,.1)
     if q['r']=='slip' and h<D-.6:slide(h,.5,1500,300,.12);whoosh(h+.25,.4,.25);put(fx,h+.52,BOOM,.75);clank(h+.53,.6);crowd(h+.05,.9,.16)

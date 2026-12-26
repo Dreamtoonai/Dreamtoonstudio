@@ -167,7 +167,7 @@ return{ID:C,make,has:id=>id in C,draw(g,id,x,y,R,yaw,mood,rot=0){
  const u=1.14*R/1.72,s=u/.24;g.save();g.translate(x,y);g.rotate(rot);g.drawImage(im,-s/2,-s/2+(1.14*R-C[id].chin*u),s,s);g.restore()}}})();
 const O='#10131c';
 // ---------- caricature heads, yaw 0 = looking at camera
-const HD={J:{s:'#d29c74',h:'#1a1310'},Y:{s:'#b57c54',h:'#1b1413'},E:{s:'#f3c6a6',h:'#e2b95a'},Z:{s:'#dba57c',h:'#1a120e'},L:{s:'#f1c19f',h:'#1a120e'},S:{s:'#e0a880',h:'#1a120e'},H:{s:'#83523a',h:'#1a120e'},N:{s:'#bb8058',h:'#1a120e'},M:{s:'#efb891',h:'#5a3520',b:'#8a4c2c'},R:{s:'#d99d6c',h:'#17110e'},
+const HD={K:{s:'#ebb38b',h:'#2a1a12'},I:{s:'#da9d70',h:'#17110e'},h:{s:'#8a573b',h:'#1a120e'},n:{s:'#c08759',h:'#1a120e'},J:{s:'#d29c74',h:'#1a1310'},Y:{s:'#b57c54',h:'#1b1413'},E:{s:'#f3c6a6',h:'#e2b95a'},Z:{s:'#dba57c',h:'#1a120e'},L:{s:'#f1c19f',h:'#1a120e'},S:{s:'#e0a880',h:'#1a120e'},H:{s:'#83523a',h:'#1a120e'},N:{s:'#bb8058',h:'#1a120e'},M:{s:'#efb891',h:'#5a3520',b:'#8a4c2c'},R:{s:'#d99d6c',h:'#17110e'},
  a:{s:'#8a5a3c',h:'#1a1210'},b:{s:'#e9b991',h:'#8a5526'},c:{s:'#5e3a26',h:'#0f0c0b'},d:{s:'#dba57c',h:'#33211a'}};
 const sh_=(h,k)=>{const n=parseInt(h.slice(1),16),q=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return`rgb(${q(n>>16)},${q(n>>8&255)},${q(n&255)})`};
 function face(id,x,y,R,yaw,mood,rot=0){if(H4.has(id))return H4.draw(g,id,x,y,R,yaw,mood,rot);

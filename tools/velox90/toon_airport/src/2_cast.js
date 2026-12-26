@@ -17,7 +17,7 @@ function ronaldo(p,t){const S='#dc9b68',Sd='#a35f38',Y='#ffd21f',B='#1d3fa8',w={
   const hd=[ch[0]+p.hx,ch[1]-64-p.hy],N=[[ch[0],ch[1]+6],[ch[0]+p.hx*.5,ch[1]-40-p.hy*.5],[hd[0],hd[1]-24]];limb(N,[104,92,96],S,{});if(p.lump>=0&&p.lump<1){const q=quad(N,1-p.lump*.95);ell(q[0]-6,q[1],40,30,S);ell(q[0]-6,q[1]-6,38,30,S,0)}
   line([[ch[0]-64,ch[1]-38],[ch[0]-30,ch[1]-8],[ch[0]+30,ch[1]-8],[ch[0]+64,ch[1]-38]],18,B);
   at(hd[0],hd[1],()=>rHead(p,S,Sd),p.hr,1.12);
-  arm(p.near,A(p.near));ell(sh(p.near)[0]-p.near*20,sh(p.near)[1]+4,38,42,Y,0)},p.rot||0,p.k*(1/p.sq**.5),p.k*p.sq)}
+  arm(p.near,A(p.near));if((A(p.near).len||1)>=.4)ell(sh(p.near)[0]-p.near*20,sh(p.near)[1]+4,38,42,Y,0)},p.rot||0,p.k*(1/p.sq**.5),p.k*p.sq)}
 function browS(x,y,k,by,an,hair,w){shape([[x+k*8,y+by+an+7],[x+k*14,y+by+an-9],[x+k*50,y+by-24-an*.35],[x+k*88,y+by-4-an*.7],[x+k*52,y+by-6-an*.3]],hair,{w:w})}
 function rHead(p,S,Sd){const d=p.turn,J=p.jaw,C=p.cheek||0,hair='#1b1116',X=d*28;
  for(const k of[-1,1])if(k*d<.75){const x=k*(112-Math.max(0,k*d)*10)+d*-8;ell(x,-124,24,40,S);line([[x-k*2,-146],[x+k*9,-128],[x-k*2,-108]],6,Sd);ell(x+k*4,-88,8,8,'#f4fbff',4)}

@@ -89,7 +89,7 @@ const CAP=[
 [13.05,13.75,1440,150,'#5cc4ff','LAST CHANCE?',''],
 [MW+.12,17.4,1440,170,'#5cc4ff','5TH TRY!','2022'],
 [YW+.15,21.2,1440,170,'#ff8a3c','1ST TRY!','2026'],
-[21.45,TOTAL,1420,140,'#ffd84a','WHO GETS THE NEXT ONE?','']];
+[21.45,TOTAL,1420,140,'#ffd84a','WHO DESERVED IT MOST?','']];
 function caps(V){for(const[a,b,y,s,co,t,u]of CAP){if(V<a||V>=b)continue;const e=V-a+(a?0:.4),k=1+.6*Math.exp(-e*15),o=b==TOTAL?1:1-ss((V-b+.1)/.1);g.save();g.globalAlpha=o;g.translate(540,y);g.rotate(-.025);g.scale(k,k);txt(t,0,0,s,co,32,880);g.restore();if(u){const q=ss((e-.2)/.14);g.save();g.globalAlpha=o*q;txt(u,540,y+s*.5+58,92,'#fff',22,860);g.restore()}}
  if(V>21.45)txt("Men's World Cups up to 2026. Just for fun.",540,1520,30,'#fff',8,900);else if(!CAP.some(c=>V>=c[0]-.1&&V<c[1]+.1))txt('@Velox90',540,1560,34,'rgba(255,255,255,.8)',6)}
 const AC=mkc(W,H),AX=AC.getContext('2d'),MG=g;

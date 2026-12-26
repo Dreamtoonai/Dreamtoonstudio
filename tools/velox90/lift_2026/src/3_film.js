@@ -66,7 +66,7 @@ function film(V){let k=0;while(V>=SH[k][0]&&k<SH.length-1)k++;const a=k?SH[k-1][
  const h=[Math.sin(V*71)*.012*j+Math.sin(V*1.9)*.01,Math.cos(V*83)*.014*j,0];setCam(add(mx(s[1],s[2],u),h),add(mx(s[3],s[4],u),h),L(s[5],s[6],u)*(s[1][2]>2.4?1.2:1));
  const ro=L(s[7],s[8],u);g.translate(W/2,H/2);g.rotate(ro);g.scale(1+Math.abs(ro)*.6,1+Math.abs(ro)*.6);g.translate(-W/2,-H/2);
  g.fillStyle='#0f142c';g.fillRect(-300,-300,W+600,H+600);cabin(V,l);
- const Q=['R','M','n','h','K','I'].map(id=>who(id,V)).filter(Boolean).sort((a,b)=>a.z-b.z),dr=q=>{player(q.pl,V,q.o);if(q.pl.id=='R'&&q.o.mood==2||q.pl.id=='R'&&V>T.dark+.7&&V<T.ding)tear(q.x,1.9+(q.o.hop||0),q.z+.32,V)};
+ const Q=['R','M','n','h','K','I'].map(id=>who(id,V)).filter(Boolean).sort((a,b)=>a.z-b.z),dr=q=>{player(q.pl,V,q.o);if(q.pl.id=='R'&&q.o.mood==2||q.pl.id=='R'&&V>T.dark+.7&&V<T.ding)tear(q.x+.24*q.o.hyaw,1.9+(q.o.hop||0),q.z+.32,V)};
  const inn=Q.filter(q=>q.z<.05),out=Q.filter(q=>q.z>=.05);
  for(const q of inn){if(q.pl.id=='R'&&l<.95){dim(l);dr(q);g.save();g.globalAlpha=1;g.restore()}else dr(q)}
  // light pool round the one who is left

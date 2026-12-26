@@ -3,7 +3,7 @@ const LX=null,LMAIN=null; // no separate player layer here
 const mkc=(w,h)=>{const q=document.createElement('canvas');q.width=w;q.height=h;return q};
 const hsh=(a,b,c=0)=>{const h=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5;return h-Math.floor(h)};
 function goal(){}
-KT.push(['#2548bd','#ffffff','#ffffff','','#d8202b'],['#1b2852','#ffffff','#1b2852','','#1b2852']); // 10 blue, 11 navy
+KT.push(['#2548bd','#ffffff','#ffffff','','#d8202b'],['#1b2852','#ffffff','#1b2852','','#1b2852'],['#ffd21f','#1d3fa8','#1d3fa8','','#ffd21f'],['#f79ac0','#17131c','#f79ac0','','#f79ac0']); // 10 blue, 11 navy, 12 yellow and blue, 13 pink
 const CW=1.3,CH=2.95,CD=2.1,FH=4.6; // cabin half width, height, depth; one floor
 const quad=(a,b,c,d,f)=>poly([a,b,c,d],f);
 const lin=(a,b,s)=>{const p=P(a),q=P(b);if(!p||!q)return s[0][1];const G=g.createLinearGradient(p[0],p[1],q[0],q[1]);for(const[o,c]of s)G.addColorStop(o,c);return G};

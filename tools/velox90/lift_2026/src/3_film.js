@@ -41,7 +41,7 @@ function who(id,t){if(id=='M'&&t>T.s4+.35&&t<T.ding+.02)return null; // hidden b
  }
  // the cabin gives a small jolt at every stop
  for(const q of[...ST.map(q=>q.t),T.ding]){const d=t-q;if(d>0&&d<.5)o.hop+=.05*Math.exp(-d*8)*Math.sin(d*30)}
- o.at=[x,z];return{pl:PL[id],o,x,z}}
+ o.at=[x,z];return{pl:t>=T.ding&&(id=='R'||id=='M')?{...PL[id],kt:id=='R'?12:13}:PL[id],o,x,z}} // club colours in 2026: both have left their national teams
 function tear(x,y,z,t){const u=(t*.8)%1,p=P([x+.15,y-.42*u*u,z]);if(!p)return;const r=p[2]*.03;g.fillStyle='#bfeaff';g.strokeStyle='#2b7fc4';g.lineWidth=r*.35;g.beginPath();g.arc(p[0],p[1],r,0,Math.PI);g.quadraticCurveTo(p[0]-r,p[1]-r*.8,p[0],p[1]-r*2.1);g.quadraticCurveTo(p[0]+r,p[1]-r*.8,p[0]+r,p[1]);g.fill();g.stroke()}
 // shots: until, eye, look, zoom, roll
 const SH=[
@@ -77,10 +77,10 @@ function film(V){let k=0;while(V>=SH[k][0]&&k<SH.length-1)k++;const a=k?SH[k-1][
 const CAP=[
 [0,1.5,1430,140,'#ffd84a','WHO GETS OFF LAST?',''],
 ...ST.map((s,i)=>[s.t+.55,s.t+HOLD[i]+.1,1420,150,['#ffe14a','#6aa8ff','#ffffff','#ff8a3c'][i],['R9 RONALDO','HENRY','KAKÁ','ZLATAN'][i],'RETIRED '+s.y]),
-[T.reveal+.35,T.shut-.15,1440,160,'#5dffa0','STILL HERE','2026'],
+[T.reveal+.35,T.shut-.15,1440,160,'#5dffa0','STILL PLAYING','CLUB FOOTBALL, 2026'],
 [T.shut+.75,TOTAL,1420,140,'#ffd84a','WHO GETS OFF FIRST?','']];
 function caps(V){for(const[a,b,y,s,co,t,u]of CAP){if(V<a||V>=b)continue;const e=V-a+(a?0:.4),k=1+.5*Math.exp(-e*15),o=b==TOTAL?1:1-ss((V-b+.1)/.1);g.save();g.globalAlpha=o;g.translate(540,y);g.rotate(-.02);g.scale(k,k);txt(t,0,0,s,co,32,880);g.restore();if(u){const q=ss((e-.15)/.14);g.save();g.globalAlpha=o*q;txt(u,540,y+s*.5+55,84,'#fff',22,860);g.restore()}}
- if(V>T.shut+.75)txt('Years they retired from playing. Just for fun.',540,1520,32,'#fff',9,900);else if(!CAP.some(c=>V>=c[0]-.1&&V<c[1]+.1))txt('@Velox90',540,1560,34,'rgba(255,255,255,.8)',6)}
+ if(V>T.shut+.75)txt('Years they retired from all football. Just for fun.',540,1520,32,'#fff',9,900);else if(!CAP.some(c=>V>=c[0]-.1&&V<c[1]+.1))txt('@Velox90',540,1560,34,'rgba(255,255,255,.8)',6)}
 const AC=mkc(W,H),AX=AC.getContext('2d'),MG=g;
 window.META=()=>({total:TOTAL,cuts:CUT,T,stops:ST.map((s,i)=>({t:s.t,y:s.y,h:HOLD[i]})),caps:CAP.map(c=>c[0])});
 window.draw=(V,sub=Math.abs(yrAt(V+.02)-yrAt(V))/.02>.9?5:2)=>{const sg=x=>CUT.findIndex(c=>x<c);for(let k=0;k<sub;k++){g=MG;const vv=V+k/(60*sub),u=sg(vv)==sg(V)&&vv<TOTAL?vv:V;MG.save();film(u);MG.restore();AX.globalAlpha=1/(k+1);AX.drawImage(c,0,0)}AX.globalAlpha=1;g=AX;caps(V);return AC.toDataURL('image/jpeg',.94)};

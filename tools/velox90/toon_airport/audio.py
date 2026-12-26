@@ -73,8 +73,13 @@ h=T['hit'];put(fx,h,BOOM,.95);crack(h,.55);crack(h+.09,.35);clank(h+.03,.45);cla
 slide(h+.05,.3,400,1100,.13);slide(h+.35,.25,1100,350,.13)   # up and down
 i=0
 while i<14:blip(h+.06+i*.036,(66+i*2,),.03,.08);i+=1
-for i in range(3):blip(h+.62+i*.35,(76,70),.12,.13)
+for i in range(4):blip(h+.62+i*.35,(76,70),.12,.13)
 put(fx,T['land'],KICK,.7,.4);boing(T['land']+.12,.8,150,.4)   # landing, jaw drop
-boing(5.17,.4,260,.2);put(mus,5.75,pluck(60,.6),.4);put(mus,5.92,pluck(48,.6),.5)   # shrug, button
+for i in range(4):put(fx,T['tip']+i*.08,TICK,.5,.2)          # the ball wobbles
+slide(T['hop'],T['snap']-T['hop'],700,1500,.12)
+put(fx,T['snap'],KICK,.8,.3);put(fx,T['snap'],nm(bp(nz(.09),900,5000))*np.exp(-U(.09)*60),.5,.3)   # mouth shuts
+u=U(.4);put(fx,T['gulp'],np.sin(tau*np.cumsum(260-150*np.sin(np.pi*u/.4))/R)*np.sin(np.pi*u/.4)**.6,.45,.3);pop(T['gulp']+.42,52,.45)
+for i,k in enumerate((72,71)):pop(T['gulp']+.62+i*.1,k,.12)
+put(mus,T['shrug'],pluck(67,.4),.35);put(mus,T['shrug']+.17,pluck(67,.4),.35);put(mus,T['shrug']+.55,pluck(60,.7),.5);put(mus,T['shrug']+.55,pluck(48,.8),.6)
 x=mus*.8+fx;x=np.tanh(x*1.15);x[-int(.15*R):]*=np.linspace(1,0,int(.15*R))[:,None];x*=.85/np.abs(x).max()
 w=wave.open('out/audio.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close();print('audio ok')

@@ -1,56 +1,66 @@
-// Our own two characters. Feet at (0,0), y up is negative.
-// R: a chest on stilts, small waist, jaw like a brick. p: all the pose numbers
-function ronaldo(p,t){const S='#d9955f',Sd='#a9663a',Y='#ffd21f',B='#1d3fa8';
- at(p.x,p.y,()=>{const hip=[p.lean*20,-470+p.dip],ch=[hip[0]+p.lean*70,hip[1]-330*p.puff];
-  // long thin legs
-  for(const s of[-1,1]){const f=[s*62+(s<0?p.fl:p.fr)[0],(s<0?p.fl:p.fr)[1]],h=[hip[0]+s*40,hip[1]+20],K=bow(h,f,s*(-14-p.dip*.55));tube(K,40,S);const k2=[L(K[1][0],f[0],.35),L(K[1][1],f[1],.35)];tube([k2,[L(k2[0],f[0],.5)+s*3,L(k2[1],f[1],.5)],f],42,Y);line([[k2[0]-20,k2[1]+4],[k2[0]+20,k2[1]+4]],8,B);
-   shape([[f[0]-36,f[1]-26],[f[0]+4,f[1]-40],[f[0]+40,f[1]-24],[f[0]+92,f[1]-10],[f[0]+96,f[1]+14],[f[0],f[1]+18],[f[0]-38,f[1]+14]].map(([x,y])=>[p.face<0?2*f[0]-x:x,y]),'#ffffff',{sh:1,sy:-10});}
-  shape([[hip[0]-74,hip[1]-46],[hip[0]+74,hip[1]-46],[hip[0]+104,hip[1]+88],[hip[0]+14,hip[1]+96],[hip[0],hip[1]+50],[hip[0]-14,hip[1]+96],[hip[0]-104,hip[1]+88]],B,{sh:1});
-  const arm=(s,A)=>{const a=[ch[0]+s*168,ch[1]+44];tube([a,...A.via?[A.via]:[bow(a,A.p,s*(A.k??40))[1]],A.p],44,S);const m=A.via||bow(a,A.p,s*(A.k??40))[1];tube([[a[0]-s*10,a[1]+4],[L(a[0],m[0],.55),L(a[1],m[1],.55)]],70,Y);hand(A.p[0],A.p[1],A.r,A.o,S,1.12,A.f??s)};
-  if(p.backArm)arm(-p.near,p.near>0?p.al:p.ar);
-  // the chest
-  shape([[hip[0]-62,hip[1]-26],[hip[0]-78,hip[1]-120],[ch[0]-168,ch[1]+110],[ch[0]-196,ch[1]+20],[ch[0]-120,ch[1]-34],[ch[0],ch[1]-28],[ch[0]+120,ch[1]-34],[ch[0]+196,ch[1]+20],[ch[0]+168,ch[1]+110],[hip[0]+78,hip[1]-120],[hip[0]+62,hip[1]-26],[hip[0],hip[1]-14]],Y,{sh:1,sx:-26,in:()=>{line([[ch[0]-120,ch[1]+120],[ch[0]-50,ch[1]+146],[ch[0]-6,ch[1]+118]],7,'rgba(150,90,0,.55)');line([[ch[0]+120,ch[1]+120],[ch[0]+50,ch[1]+146],[ch[0]+6,ch[1]+118]],7,'rgba(150,90,0,.55)')}});
-  word('7',L(ch[0],hip[0],.42),L(ch[1],hip[1],.45),120,B);
-  if(!p.backArm)arm(-p.near,p.near>0?p.al:p.ar);
-  // neck and head
-  const nk=[ch[0]+p.hx*.5,ch[1]-46-p.hy*.6],hd=[ch[0]+p.hx,ch[1]-62-p.hy];tube([[ch[0],ch[1]-4],nk,[hd[0],hd[1]-20]],86,S);line([[ch[0]-58,ch[1]-34],[ch[0],ch[1]-8],[ch[0]+58,ch[1]-34]],16,B);
-  at(hd[0],hd[1],()=>rHead(p,S,Sd),p.hr);
-  arm(p.near,p.near>0?p.ar:p.al)},p.rot||0,p.k*(1/p.sq**.5),p.k*p.sq)}
-function rHead(p,S,Sd){const d=p.turn,J=p.jaw,hair='#1a1016',e=p.hs||1;
- ell(-116+d*16,-150,28,44,S);ell(116+d*16,-150,28,44,S);line([[-122+d*16,-168],[-108+d*16,-150],[-120+d*16,-132]],6,Sd);line([[122+d*16,-168],[108+d*16,-150],[120+d*16,-132]],6,Sd);
- // flat-top quiff behind the face line
- shape([[-112,-190],[-118,-262],[-92,-300],[-60+d*20,-352],[-6+d*24,-330],[40+d*26,-372],[84+d*22,-330],[112,-286],[116,-190]],hair,{in:()=>{for(const x of[-50,-8,36,74])line([[x+d*20,-236],[x+16+d*24,-300],[x+34+d*26,-336]],7,'#5a4a63')}});
- shape([[-104,-226],[-60,-248],[0,-240],[60,-248],[104,-226],[110,-150],[116,-60+J*.25],[118,6+J*.62],[92,54+J],[40,72+J],[0,68+J],[-40,72+J],[-92,54+J],[-118,6+J*.62],[-116,-60+J*.25],[-110,-150]],S,{sh:1,sx:-20,in:()=>{
-  g.fillStyle='rgba(40,20,20,.16)';g.beginPath();g.ellipse(d*18,34+J,124,80,0,0,7);g.fill();for(const k of[-1,1])line([[k*92+d*14,-40+J*.2],[k*74+d*14,0+J*.5],[k*80+d*14,30+J*.8]],7,Sd)}});
- line([[-104,-226],[-60,-246],[0,-238],[60,-246],[104,-226]],16,hair);
- line([[d*30-3,50+J],[d*30+3,64+J]],7,Sd);
- const X=d*30,E=k=>({...p.eye,skin:S});
- eye(X-46,-140,32*(1+(-d)*.12),30,E(),-1);eye(X+46,-140,32*(1+d*.12),30,E(),1);
- for(const k of[-1,1]){const by=-196-p.brow*30,an=p.angry*18;line([[X+k*14,by+an],[X+k*46,by-10-an*.2],[X+k*84,by+8-an*.7]],20,hair)}
- shape([[X+d*4-8,-136],[X+d*34+10,-92],[X+d*36+8,-74],[X+d*14,-68],[X-18+d*10,-74],[X-14+d*6,-96]],S,{w:0});line([[X+d*4+(d<0?6:-6),-134],[X+d*38+(d<0?-10:10),-88],[X+d*30,-70],[X-d*4+(d<0?14:-14),-74]],8);
- mouth(X+d*8,-32+p.my,p.mw,p.mh+J*.92,p.mc,{lines:p.mh>20&&J<20&&p.mc>.3,teeth:J<20?p.mh*.72:40});
- if(p.gleam>0){const r=44*Math.sin(p.gleam*Math.PI);at(X+d*8+46,-26,()=>{g.fillStyle='#fff';g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i&1?r*.2:r;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.fill()},p.gleam*1.2)}
- if(p.sweat>0)for(let i=0;i<4;i++){const u=(p.sweat*1.6+i*.27)%1,k=i&1?1:-1;at(k*(140+60*u),-210-50*Math.sin(u*3)+70*u*u,()=>shape([[0,-20],[10,2],[0,14],[-10,2]],'#9fdcff',{w:5}),k*.7)}}
-// M: a small bean with a very large beard and eyes that never quite open
-function messi(p,t){const S='#f0b387',Sd='#c67a52',K='#f58fbb',D='#1d1822',hr='#5b3219',bd='#8a4a22';
+// Our own two characters. Feet at (0,0), up is negative y. p holds every pose number.
+// sleeve that grows out of the shirt: no line where it meets the shoulder
+function armOf(a,A,k,S,Y,trim,w,ink){const P=[a,A.via||bow(a,A.p,k)[1],A.p];limb(P,w.arm,S,ink?{in:()=>{for(let i=0;i<9;i++){const q=quad(P,.42+i*.06);line([[q[0]-15,q[1]-7+5*hsh(i)],[q[0]-2,q[1]+7-9*hsh(i,2)],[q[0]+15,q[1]-4]],5,'rgba(38,48,84,.62)')}}}:{});hand(A.p[0],A.p[1],A.r,A.o,S,w.hand,A.f);
+ const Q=part(P,A.len||w.len);limb(Q,w.sl,Y,{cap:0,in:()=>{const e=Q[2],m=quad(P,(A.len||w.len)-.07),n=[e[1]-m[1],m[0]-e[0]],q=Math.hypot(...n)||1;line([[m[0]-n[0]/q*70,m[1]-n[1]/q*70],m,[m[0]+n[0]/q*70,m[1]+n[1]/q*70]],11,trim)}})
+ if((A.len||1)<.4){limb([quad(P,.44),quad(P,.72),P[2]],[60,56,40],S);hand(A.p[0],A.p[1],A.r,A.o,S,w.hand,A.f)}}
+function ronaldo(p,t){const S='#dc9b68',Sd='#a35f38',Y='#ffd21f',B='#1d3fa8',w={arm:[60,62,40],sl:[92,98],hand:1.08,len:.46};
+ at(p.x,p.y,()=>{const hip=[p.lean*20,-456+p.dip],ch=[hip[0]+p.lean*70,hip[1]-316*p.puff];
+  for(const s of[-1,1]){const q=s<0?p.fl:p.fr,f=[s*60+q[0],q[1]],h=[hip[0]+s*42,hip[1]+30],K=bow(h,[f[0],f[1]-24],s*(-14-p.dip*.55)),k=quad(K,.56);limb(K,[84,58,42,36],S,{in:()=>line([[k[0]-15,k[1]-20],[k[0],k[1]-12],[k[0]+15,k[1]-20]],5,Sd)});limb([k,quad(K,.78),K[2]].map((q,i)=>i?q:[q[0],q[1]+10]),[50,56,38],Y,{cap:0,in:()=>{line([[k[0]-40,k[1]+28],[k[0]+40,k[1]+28]],9,B)}});
+   shape([[-38,-24],[-12,-44],[14,-38],[48,-24],[94,-14],[104,8],[92,18],[0,18],[-36,16]].map(([x,y])=>[f[0]+x*p.face,f[1]+y]),'#fff',{sh:1,sy:-9,in:()=>{line([[f[0]-60,f[1]+14],[f[0]+110*p.face,f[1]+14]],10,GOLD);for(const i of[0,1,2])line([[f[0]+(18+i*16)*p.face,f[1]-38+i*6],[f[0]+(8+i*16)*p.face,f[1]-18+i*5]],5,B)}})}
+  shape([[hip[0]-72,hip[1]-46],[hip[0]+72,hip[1]-46],[hip[0]+104,hip[1]+96],[hip[0]+16,hip[1]+104],[hip[0],hip[1]+58],[hip[0]-16,hip[1]+104],[hip[0]-104,hip[1]+96]],B,{sh:1,in:()=>{for(const s of[-1,1])line([[hip[0]+s*70,hip[1]-40],[hip[0]+s*92,hip[1]+110]],13,Y)}});
+  const sh=s=>[ch[0]+s*146,ch[1]+42],arm=(s,A)=>armOf(sh(s),{...A,f:A.f??s},s*(A.k??40),S,Y,B,w),far=-p.near,A=s=>s>0?p.ar:p.al;
+  arm(far,A(far));
+  // V-shaped chest on a tiny waist
+  shape([[hip[0]-60,hip[1]-24],[hip[0]-76,hip[1]-116],[ch[0]-150,ch[1]+124],[ch[0]-186,ch[1]+34],[ch[0]-150,ch[1]-14],[ch[0]-62,ch[1]-40],[ch[0],ch[1]-34],[ch[0]+62,ch[1]-40],[ch[0]+150,ch[1]-14],[ch[0]+186,ch[1]+34],[ch[0]+150,ch[1]+124],[hip[0]+76,hip[1]-116],[hip[0]+60,hip[1]-24],[hip[0],hip[1]-12]],Y,{sh:1,sx:-26,in:()=>{const c='rgba(160,95,0,.5)';line([[ch[0]-124,ch[1]+112],[ch[0]-60,ch[1]+142],[ch[0]-8,ch[1]+116]],7,c);line([[ch[0]+124,ch[1]+112],[ch[0]+60,ch[1]+142],[ch[0]+8,ch[1]+116]],7,c);line([[hip[0]-60,hip[1]-70],[hip[0]-20,hip[1]-58]],6,c);line([[hip[0]+66,hip[1]-96],[hip[0]+24,hip[1]-76]],6,c)}});
+  for(const s of[far,p.near])ell(sh(far)[0]-far*14,sh(far)[1]+2,40,42,Y,0);
+  at(L(ch[0],hip[0],.45),L(ch[1],hip[1],.47),()=>word('7',0,0,136,B),0,1.12,1);
+  const hd=[ch[0]+p.hx,ch[1]-64-p.hy],N=[[ch[0],ch[1]+6],[ch[0]+p.hx*.5,ch[1]-40-p.hy*.5],[hd[0],hd[1]-24]];limb(N,[104,92,96],S,{});if(p.lump>=0&&p.lump<1){const q=quad(N,1-p.lump*.95);ell(q[0]-6,q[1],40,30,S);ell(q[0]-6,q[1]-6,38,30,S,0)}
+  line([[ch[0]-64,ch[1]-38],[ch[0]-30,ch[1]-8],[ch[0]+30,ch[1]-8],[ch[0]+64,ch[1]-38]],18,B);
+  at(hd[0],hd[1],()=>rHead(p,S,Sd),p.hr,1.12);
+  arm(p.near,A(p.near));ell(sh(p.near)[0]-p.near*20,sh(p.near)[1]+4,38,42,Y,0)},p.rot||0,p.k*(1/p.sq**.5),p.k*p.sq)}
+function browS(x,y,k,by,an,hair,w){shape([[x+k*8,y+by+an+7],[x+k*14,y+by+an-9],[x+k*50,y+by-24-an*.35],[x+k*88,y+by-4-an*.7],[x+k*52,y+by-6-an*.3]],hair,{w:w})}
+function rHead(p,S,Sd){const d=p.turn,J=p.jaw,C=p.cheek||0,hair='#1b1116',X=d*28;
+ for(const k of[-1,1])if(k*d<.75){const x=k*(112-Math.max(0,k*d)*10)+d*-8;ell(x,-124,24,40,S);line([[x-k*2,-146],[x+k*9,-128],[x-k*2,-108]],6,Sd);ell(x+k*4,-88,8,8,'#f4fbff',4)}
+ shape(halfs([[0,-252],[64,-248],[100,-214],[106,-150],[109+C*.4,-92],[100+C,-24+J*.35],[88+C*.5,34+J*.82],[54,68+J],[0,70+J]],d),S,{sh:1,sx:-20,in:()=>{
+  // shaved sides, stubble, cheekbones, chin
+  for(const k of[-1,1]){const q=g.createLinearGradient(0,-240,0,-120);q.addColorStop(0,'rgba(27,17,22,.85)');q.addColorStop(1,'rgba(27,17,22,0)');g.fillStyle=q;g.beginPath();g.moveTo(k*130,-260);g.lineTo(k*78+d*6,-260);g.lineTo(k*86+d*6,-190);g.lineTo(k*92+d*6,-116);g.lineTo(k*130,-110);g.fill();
+   g.fillStyle='rgba(120,50,30,.22)';g.beginPath();g.moveTo(k*116,-84);g.quadraticCurveTo(k*70+d*14,-64+J*.1,k*62+d*14,-6+J*.5);g.quadraticCurveTo(k*88,0+J*.4,k*116,-30+J*.3);g.fill()}
+  g.fillStyle='rgba(60,30,30,.15)';g.beginPath();g.ellipse(X*.6,42+J,112,62,0,0,7);g.fill()}});
+ line([[X-20,40+J],[X,48+J],[X+20,40+J]],5,Sd);line([[X,50+J],[X+2,62+J]],7,Sd);
+ // gelled quiff
+ shape([[-100,-196],[-108,-246],[-98,-292],[-62,-326],[-34,-322],[-18,-352],[18,-344],[40,-376],[72,-346],[96,-336],[108,-290],[108,-240],[100,-196],[88,-226],[44,-240],[0,-230],[-46,-242],[-86,-226]].map(([x,y])=>[x+d*(6+(-y-196)*.12),y]),hair,{in:()=>{for(const[x,l]of[[-66,60],[-28,84],[12,90],[50,84],[82,56]])line([[x+d*8,-248],[x+10+d*14,-248-l*.6],[x+30+d*20,-248-l]],8,'#54404e')}});
+ const E={...p.eye,skin:S};for(const k of[-1,1]){const a=30*(1-k*-d*.1);eye(X+k*42,-138,a,25,E,k);if(p.eye.open<1.2&&p.eye.open>.3)line([[X+k*42-a,-142],[X+k*42,-138-25*p.eye.open-1],[X+k*42+a,-142]],9)}
+ for(const k of[-1,1])browS(X,-172,k,-p.brow*15,p.angry*17,hair,2);
+ // straight nose with a wide tip
+ {const n=d*30;shape([[X-10+d*6,-132],[X+8+d*6,-132],[X+16+n,-92],[X+27+n*.9,-72],[X+12+n*.8,-60],[X-12+n*.6,-60],[X-27+n*.5,-72],[X-14+n*.6,-92]],S,{w:0});const q=d<=0?1:-1;line([[X-q*-7+d*8,-128],[X+q*13+n,-90],[X+q*27+n*.8,-72],[X+q*14+n*.8,-60]],6,Sd);line([[X-24+n*.55,-68],[X-10+n*.7,-59],[X+n*.8,-63],[X+12+n*.8,-59],[X+25+n*.9,-68]],7)}
+ if(p.mc>.3)for(const k of[-1,1])line([[X+k*34+d*8,-66],[X+k*(p.mw+4)+d*6,-48],[X+k*(p.mw+10)+d*6,-22]],6,Sd);
+ mouth(X+d*8,-26+p.my,p.mw,p.mh+J*.94,p.mc,{lines:p.mh>20&&J<20&&p.mc>.3,teeth:J<20?p.mh*.72:40});
+ if(p.gleam>0){const r=60*Math.sin(p.gleam*Math.PI);at(X+d*8+40,-22,()=>{g.fillStyle='#fff';g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i&1?r*.16:r;g.lineTo(Math.cos(a)*q,Math.sin(a)*q)}g.fill()},p.gleam*1.2)}
+ if(p.sweat>0)for(let i=0;i<4;i++){const u=(p.sweat*1.6+i*.27)%1,k=i&1?1:-1;at(k*(140+60*u),-210-50*Math.sin(u*3)+70*u*u,()=>shape([[0,-22],[11,2],[0,15],[-11,2]],'#9fdcff',{w:5}),k*.7)}}
+function messi(p,t){const S='#f3bd94',Sd='#c47b55',K='#f58fbb',D='#1d1822',w={arm:[52,50,36],sl:[80,86],hand:.98,len:.52};
  at(p.x,p.y,()=>{const b=-150+p.dip,lx=p.lean*60;
-  for(const s of[-1,1]){const f=[s*44+(s<0?p.fl:p.fr)[0],(s<0?p.fl:p.fr)[1]];tube(bow([s*34,-104+p.dip*.5],f,s*-10),44,S);tube([[L(s*34,f[0],.55),L(-104+p.dip*.5,f[1],.55)],f],46,K);shape([[-34,-26],[4,-38],[36,-24],[74,-10],[76,14],[0,18],[-36,14]].map(([x,y])=>[f[0]+x*p.face,f[1]+y]),'#fff',{sh:1,sy:-9})}
-  const T=[lx*.6,b-110],arm=(s,A)=>{const a=[T[0]+s*78,T[1]+26];const m=A.via||bow(a,A.p,s*(A.k??26))[1];tube([a,m,A.p],40,S);tube([a,[L(a[0],m[0],.6),L(a[1],m[1],.6)]],58,K);hand(A.p[0],A.p[1],A.r,A.o,S,.95,A.f??s)};
-  arm(-p.near,p.near>0?p.al:p.ar);
-  shape([[-84,-150+p.dip*.6],[84,-150+p.dip*.6],[98,-74+p.dip*.4],[10,-66+p.dip*.4],[-10,-66+p.dip*.4],[-98,-74+p.dip*.4]],D,{});
-  shape([[-88,-140+p.dip*.7],[-104+lx*.3,b-60],[T[0]-92,T[1]+20],[T[0]-50,T[1]-20],[T[0]+50,T[1]-20],[T[0]+92,T[1]+20],[104+lx*.3,b-60],[88,-140+p.dip*.7],[0,-126+p.dip*.7]],K,{sh:1});word('10',lx*.3,b-14,72,D);
-  at(T[0]+p.hx,T[1]-20-p.hy,()=>mHead(p,S,Sd,hr,bd),p.hr);
-  arm(p.near,p.near>0?p.ar:p.al)},p.rot||0,p.k*(1/p.sq**.5),p.k*p.sq)}
-function mHead(p,S,Sd,hr,bd){const d=p.turn,J=p.jaw;
- ell(-128+d*14,-116,28,38,S);ell(128+d*14,-116,28,38,S);
- shape([[-120,-120],[-138,-190],[-150,-214],[-112,-232],[-104,-272],[-62,-262],[-30,-296],[4,-268],[52,-292],[70,-254],[116,-262],[112,-222],[148,-200],[126,-170],[122,-120]],hr,{in:()=>{for(const x of[-84,-40,6,50,90])line([[x,-176],[x+10,-214],[x-6,-246]],7,'#8a5530')}});
- shape([[-112,-176],[0,-196],[112,-176],[124,-90],[96,20],[0,50],[-96,20],[-124,-90]],S,{});
- // hair falling over the forehead
- shape([[-116,-150],[-118,-200],[0,-222],[118,-200],[116,-150],[92,-178],[58,-160],[36,-184],[-6,-158],[-34,-184],[-66,-160],[-92,-180]],hr,{w:0});line([[-116,-150],[-92,-180],[-66,-160],[-34,-184],[-6,-158],[36,-184],[58,-160],[92,-178],[116,-150]],7);
- // the beard is half the head
- const x=d*24;shape([[-126,-104],[-108,-70],[-74+x,-62],[-44+x,-66],[0+x,-76],[44+x,-66],[74+x,-62],[108,-70],[126,-104],[132,-30],[112,44+J*.6],[66,84+J],[26,78+J],[0,96+J],[-26,78+J],[-66,84+J],[-112,44+J*.6],[-132,-30]],bd,{sh:1,sx:-20,in:()=>{for(let i=0;i<13;i++){const a=-102+i*17,y=4+36*hsh(i,3);line([[a,y],[a+4,y+24]],6,i&1?'#6b3516':'#b56a35')}}});
- const X=d*26,E={...p.eye,skin:S};eye(X-42,-118,30,28,E,-1);eye(X+42,-118,30,28,E,1);
- for(const k of[-1,1])line([[X+k*16,-160-p.brow*20+p.angry*12],[X+k*44,-168-p.brow*20],[X+k*74,-156-p.brow*20-p.angry*8]],15,hr);
- shape([[X-18+d*8,-84],[X+d*20,-108],[X+20+d*18,-84],[X+14+d*16,-62],[X+d*12,-56],[X-14+d*8,-62]],S,{w:6});
- mouth(X+d*6,-26,p.mw,p.mh+J,p.mc,{teeth:Math.max(16,p.mh*.55)});
- if(p.eye.lid>.2)for(const k of[-1,1])line([[X+k*42-24,-82],[X+k*42,-76],[X+k*42+24,-84]],5,Sd)}
+  for(const s of[-1,1]){const q=s<0?p.fl:p.fr,f=[s*46+q[0],q[1]],P=bow([s*38,-110+p.dip*.5],[f[0],f[1]-20],s*-10);limb(P,[62,52,42],S);limb([quad(P,.4),quad(P,.7),P[2]],[56,54,42],K,{cap:0});shape([[-36,-24],[-12,-44],[12,-38],[42,-24],[78,-12],[84,8],[74,18],[0,18],[-36,16]].map(([x,y])=>[f[0]+x*p.face,f[1]+y]),'#fff',{sh:1,sy:-9,in:()=>{line([[f[0]-60,f[1]+14],[f[0]+95*p.face,f[1]+14]],9,K);for(const i of[0,1])line([[f[0]+(18+i*16)*p.face,f[1]-36+i*6],[f[0]+(8+i*16)*p.face,f[1]-16+i*5]],5,D)}})}
+  const T=[lx*.6,b-122],sh=s=>[T[0]+s*74,T[1]+30],arm=(s,A)=>armOf(sh(s),{...A,f:A.f??s},s*(A.k??26),S,K,D,w,s<0),A=s=>s>0?p.ar:p.al,far=-p.near;
+  arm(far,A(far));
+  shape([[-84,-158+p.dip*.6],[84,-158+p.dip*.6],[102,-74+p.dip*.4],[12,-66+p.dip*.4],[0,-92+p.dip*.4],[-12,-66+p.dip*.4],[-102,-74+p.dip*.4]],D,{sh:1});
+  shape([[-86,-142+p.dip*.7],[-104+lx*.3,b-60],[T[0]-96,T[1]+30],[T[0]-62,T[1]-16],[T[0],T[1]-26],[T[0]+62,T[1]-16],[T[0]+96,T[1]+30],[104+lx*.3,b-60],[86,-142+p.dip*.7],[0,-126+p.dip*.7]],K,{sh:1,sx:-20});
+  for(const s of[far,p.near])ell(sh(far)[0]-far*12,sh(far)[1]+4,30,34,K,0);at(lx*.3,b-34,()=>word('10',0,0,92,D),0,1.1,1);
+  const hd=[T[0]+p.hx,T[1]-34-p.hy];limb([[T[0],T[1]+6],[L(T[0],hd[0],.5),T[1]-24],[hd[0],hd[1]-10]],[80,72,76],S);line([[T[0]-46,T[1]-22],[T[0],T[1]+4],[T[0]+46,T[1]-22]],14,D);
+  at(hd[0],hd[1],()=>mHead(p,S,Sd),p.hr,1.14);
+  arm(p.near,A(p.near));ell(sh(p.near)[0]-p.near*16,sh(p.near)[1]+5,29,34,K,0)},p.rot||0,p.k*(1/p.sq**.5),p.k*p.sq)}
+function mHead(p,S,Sd){const d=p.turn,J=p.jaw,hr='#6a3d20',bd='#9c5229',X=d*26;
+ for(const k of[-1,1])if(k*d<.7){const x=k*(122-Math.max(0,k*d)*12)-d*8;ell(x,-100,27,38,S);line([[x-k*4,-120],[x+k*9,-102],[x-k*4,-82]],6,Sd)}
+ const F=halfs([[0,-206],[70,-202],[114,-166],[121,-96],[118,-36],[100,18+J*.6],[58,54+J],[0,64+J]],d,.06);
+ shape(F,S,{sh:1,sx:-20,in:()=>{
+  // trimmed ginger beard: jaw band plus moustache, cheeks stay bare
+  const B=[[-140,-112],[-106,-104],[-98,-52],[-76,-28],[-50,-34],[-26,-50],[0,-42],[26,-50],[50,-34],[76,-28],[98,-52],[106,-104],[140,-112],[150,120+J],[-150,120+J]].map(([x,y])=>[x+(Math.abs(x)<90?X:X*.35),y]);
+  shape(B,bd,{w:0,in:()=>{for(let i=0;i<17;i++){const x=-112+i*14,y=-14+Math.max(0,60-Math.abs(x)*.7)*hsh(i,3)+26*hsh(i,7)+J*.7;line([[x+X*.6,y],[x+X*.6-x*.05,y+22]],6,i%3?'#7a3b1a':'#c9773f')}}});line(B.slice(1,12),6,'#6d3417');
+  g.fillStyle='rgba(235,110,90,.28)';for(const k of[-1,1]){g.beginPath();g.ellipse(X+k*74,-66,22,14,0,0,7);g.fill()}}});
+ // short sides, thick top brushed across
+ shape([[-116,-120],[-128,-176],[-122,-222],[-88,-262],[-52,-262],[-26,-288],[16,-280],[46,-298],[82,-272],[116,-262],[130,-218],[132,-170],[118,-120],[108,-162],[88,-184],[52,-172],[18,-190],[-22,-170],[-58,-186],[-92,-172],[-106,-152]].map(([x,y])=>[x+d*(4+(-y-120)*.07),y]),hr,{sh:1,sx:-14,in:()=>{for(const[x,y]of[[-94,-196],[-62,-206],[-26,-200],[12,-208],[48,-204],[84,-206]])line([[x+d*8,y],[x+18+d*10,y-34],[x+48+d*12,y-54]],8,'#95603a')}});
+ const E={...p.eye,skin:S};for(const k of[-1,1])eye(X+k*42,-112,29,26,E,k);
+ for(const k of[-1,1])browS(X,-146,k,-p.brow*20,p.angry*10-3,hr,1);
+ // the nose gets there first
+ {const n=d*24;shape([[X-11+d*6,-112],[X+11+d*6,-112],[X+20+n,-84],[X+30+n,-64],[X+16+n,-46],[X-12+n,-46],[X-28+n*.7,-62],[X-18+n*.8,-84]],S,{w:0});line([[X-24+n*.7,-78],[X-29+n*.7,-60],[X-12+n,-46],[X+2+n,-50],[X+16+n,-46],[X+31+n,-62],[X+22+n,-82]],7);ell(X+n+8,-72,8,6,'rgba(255,255,255,.5)',0)}
+ mouth(X+d*6,-14,p.mw,p.mh+J,p.mc,{teeth:Math.max(16,p.mh*.55)});if(p.mh<5)line([[X+d*6-12,4],[X+d*6,8],[X+d*6+12,4]],5,'#6d3417');
+ if(p.eye.lid>.2)for(const k of[-1,1])line([[X+k*42-24,-80],[X+k*42,-74],[X+k*42+24,-82]],5,Sd)}

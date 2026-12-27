@@ -48,7 +48,7 @@ function rally0(d,V){const E=ER[era(V)],who=d>0?'R':'M',[id,kt]=E[who],x=-d*E.x;
 const wait=V=>{const q=wait0(V);q.o=softH(v=>wait0(v).o,V);return q};
 function wait0(V){ // the old man on the left
  const u=ss((V-T.touch)/.5)*(1-ss((V-T.th1)/.12)),jolt=[T.th1,T.th2,T.burst].reduce((a,q)=>{const d=V-q;return d>0&&d<.5?a+Math.exp(-d*8):a},0),bk=ss((V-T.th1)/.25)*.22+ss((V-T.burst)/.25)*.1;const x=L(-.95,-.68,u)-bk*.6,z=.1,hd=L(.75,1.05,u),F=bf(x,z,hd);
- const o={hd,hyaw:V<T.touch?-.25+.2*Math.sin((V-T.cut)*2.2):V<T.th1?-.5:-.35,mood:V<T.tear-.2?5:V<T.touch+.4?2:V<T.th1?6:V<T.burst+.6?3:V<T.know?0:1,hop:.06*jolt,run:0,ph:0};
+ const o={hd,hyaw:V<T.touch?-.25+.2*Math.sin((V-T.cut)*2.2):V<T.th1?-.5:-.35,mood:V<T.tear-.2?5:V<T.touch+.4?2:V<T.th1?6:3,hop:.06*jolt,run:0,ph:0};
  o.hand=s=>s>0&&u>.02?F(L(.38,.0,u),L(.9,1.42,u),L(.12,.52,u)):V>T.th1?F(s*.5,1.25+.1*jolt,.25):F(s*.38,.9,.1);o.grip=s=>V>T.th1||s>0&&u>.3?.9:.15;return{x,z,o}}
 function drop(x,y,z,t){const u=(t*.8)%1,p=P([x,y-.42*u*u,z]);if(!p)return;const r=p[2]*.03;g.fillStyle='#bfeaff';g.strokeStyle='#2b7fc4';g.lineWidth=r*.35;g.beginPath();g.arc(p[0],p[1],r,0,Math.PI);g.quadraticCurveTo(p[0]-r,p[1]-r*.8,p[0],p[1]-r*2.1);g.quadraticCurveTo(p[0]+r,p[1]-r*.8,p[0]+r,p[1]);g.fill();g.stroke()}
 const CUT=[T.cut,T.face-.35,T.kid];
@@ -72,7 +72,7 @@ function film(V){let j=0;for(const q of[1.5,...FL.slice(4).map(f=>f[0]),T.th1,T.
   wall(.15,2.5,1.0,-1,V<T.th1?0:V<T.th2?.45*ss((V-T.th1)/.1):L(.45,1,ss((V-T.th2)/.1)),f);
   const dr=()=>guy('R4',14,7,Q.x,Q.z,1,1.3,V,Q.o);dr();if(V>T.tear&&V<T.th1)drop(Q.x+.02,1.78,Q.z+.5,V-T.tear);
   if(f>=0){const B=ballAt(V);footy(B,.125,B[3])}
-  for(const q of[T.th1,T.th2])puff(-.2,1.3,-.1,V-q,.5,'#e8c9a8');if(f>0)for(let i=0;i<7;i++)puff(-.1-.25*hsh(i,1),.3+i*.33,.6-hsh(i,2)*1.8,f*.6-i*.02,.62,'#ecd2b2')
+  for(const q of[T.th1,T.th2])puff(-.2,1.3,-.1,V-q,.5,'#e8c9a8');if(f>0)for(let i=0;i<7;i++)puff(.05-.2*hsh(i,1),.15+i*.2,.6-hsh(i,2)*1.8,f*.6-i*.02,.62,'#ecd2b2')
  }else if(V<T.kid){ // face to face
   const u=ss((V-CUT[1])/2.2),kf=cl((V-T.kick)/.7);setCam([L(.5,0,u)+hx,1.7+hy,L(4.7,3.9,u)],[hx,L(1.45,1.3,u)+hy+kf*.9,0],1330);dusk();wall(.15,2.5,1.0,-1,1,9,1);
   const B=ballAt(V),far=B[2]<-.3;if(far)footy(B,.125,B[3]);for(const d of[1,-1]){const o=meet(d,V);guy(d>0?'R4':'M4',d>0?14:15,d>0?7:10,-d*o.X,0,1,1.3,V,o)}if(!far)footy(B,.125,B[3])

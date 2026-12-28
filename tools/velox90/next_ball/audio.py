@@ -93,13 +93,22 @@ def rollb(a,b,g):
 # 1 rain: two boys, one ball
 rainbed(0,T['flash'],.11)
 for i,(k,o) in enumerate(((57,0),(64,.45),(60,.9),(65,1.35),(57,1.8),(64,2.25),(60,2.7),(67,3.15))):piano(k,o,1.6,.13,.3*(-1)**i)
-for i,(o,f) in enumerate(((.05,300),(.5,340),(.95,360),(1.6,310),(2.4,350),(2.9,320))):grunt(o,.32,.22,f);creak(o+.05,.3,.09)
-u=U(1.6);put(fx,2.0,nm(bp(nz(1.6),30,260))*np.exp(-u*2.4)*np.minimum(1,u/.02),.5)
-pop(T['slip'],60,.35);slide(T['slip'],.9,380,1150,.06);whoosh(T['slip']+.35,.7,.22)
+def rubber(at,d,f1,f2,g):
+    u=U(d);f=f1*(f2/f1)**(u/d);x=np.sign(np.sin(tau*np.cumsum(f)/R))*(.6+.4*np.sin(tau*27*u));put(fx,at,nm(bp(x,200,2400))*np.sin(np.pi*np.minimum(1,u/d))**.5,g)
+def splat(at,g):put(fx,at,nm(bp(nz(.4),500,6000))*np.exp(-U(.4)*13),g);put(fx,at,KICK,g*.8)
+grunt(.02,.4,.24,300);rubber(.02,.4,260,190,.10)
+for t0,f in((T['yank'],340),(T['fly'],290)):
+    whoosh(t0+.12,.4,.4);rubber(t0,.2,200,420,.12);slide(t0+.06,.34,500,1250,.08);grunt(t0+.1,.45,.26,f*1.35);boing(t0+.28,.35,210,.18);splat(t0+.02,.22)
+splat(T['both'],.25);grunt(T['both']+.15,.6,.26,300);grunt(T['both']+.2,.55,.22,360)
+rubber(T['both']+.12,T['slip']-T['both']-.14,150,900,.24)
+for i in range(6):heart(T['both']+.1+i*.115,.12)
+crack(T['slip'],.8);put(fx,T['slip'],BOOM,.7);boing(T['slip']+.02,.5,420,.25);splat(T['slip']+.25,.6);splat(T['slip']+.3,.5)
+slide(T['slip']+.1,.8,380,1150,.06);whoosh(T['slip']+.45,.7,.22)
+u=U(1.4);put(fx,T['slip']+.05,nm(bp(nz(1.4),30,260))*np.exp(-u*2.4),.5)
 for i,k in enumerate((72,76,79,84,88,91)):put(fx,T['gold']-.15+i*.09,bell(k,1.4),.09,.4*(-1)**i)
 strings([57,60,64,69],T['flash']-T['slip'],.05,T['slip'],1.2,.1)
 # 2 the great years
-f0=T['flash'];put(fx,f0-.02,BOOM,.8);u=U(1.4);put(fx,f0,nm(bp(nz(1.4),3500,14000))*np.exp(-u*3),.22);yay(f0,1.6,.2);crowd(f0,4.6,.17,350,2200)
+f0=T['flash'];put(fx,f0-.02,BOOM,.8);u=U(1.4);put(fx,f0,nm(bp(nz(1.4),3500,14000))*np.exp(-u*3),.22);yay(f0,1.6,.2);crowd(f0,4.4,.17,350,2200)
 B=.4
 for b,ch in enumerate(((60,64,67,72),(67,71,74,79),(69,72,76,81),(65,69,72,77),(60,64,67,72))):
     t0=f0+b*2*B
@@ -108,8 +117,9 @@ for b,ch in enumerate(((60,64,67,72),(67,71,74,79),(69,72,76,81),(65,69,72,77),(
         piano(ch[(0,2,3,2)[q]]+12,t0+q*B/2,.9,.12,.3*(-1)**q);put(mus,t0+q*B/2,TICK,.12)
         if q%2==0:put(mus,t0+q*B/2,KICK,.5)
     u=U(.25);put(mus,t0+B,nm(bp(nz(.25),900,7000))*np.exp(-u*18),.2)
-for i in range(18):put(fx,f0+.12+i*.273*.98,KICK,.16)
-for i in range(5):put(fx,f0+.5+i*.72,bell(88+(i%3)*3,.5),.04)
+for i in range(15):put(fx,f0+.12+i*.273,KICK,.16)
+for i,t0 in enumerate(T['hits']):            # each header a step higher, each trophy a clink
+    kick(t0,.45);k=(72,74,76,77,79,81,83,84,86,88,91)[i];put(fx,t0,bell(k,.9),.17,.5*(-1)**(i+1));clank(t0+.23,.28+.03*i)
 # 3 the lights go
 for t0 in T['off']:clunk(t0,.9)
 slide(T['off'][1],.7,900,240,.05);crowd(T['off'][0],1.0,.10,250,900)
@@ -123,19 +133,24 @@ while t0<T['hush']-.1:breath(t0,.36,.10,.45*(-1)**i);t0+=.42;i+=1
 grunt(T['tryR']+.2,.42,.26,125);creak(T['tryR']+.15,.22,.3);grunt(T['tryM']+.2,.42,.26,150);creak(T['tryM']+.15,.22,.3)
 piano(57,T['stop']+.1,2.4,.16);piano(52,T['there']+.1,2.4,.16)
 # 4 silence, a heartbeat, a smile
-heart(T['hush']+.25,.45);heart(T['hush']+1.2,.45)
-piano(72,T['smile'],2.2,.15);piano(76,T['smile']+.42,2.0,.15)
+heart(T['hush']+.05,.4)
+for i,k in enumerate((72,76,79,84)):put(mus,T['ghost']+.05+i*.42,bell(k,1.8),.10,.3*(-1)**i)   # a music box
+for i in range(4):pop(T['ghost']+.35+i*.4,(79,81,78,83)[i],.05)
 # 5 pass it on: the first tune again, now in the major
 put(fx,T['push'],KICK,.35);rollb(T['push']+.05,T['feet'],.16);pop(T['feet'],50,.2)
 for i,(k,o) in enumerate(((60,0),(67,.42),(64,.84),(72,1.26))):piano(k,T['push']+.05+o,2.4,.18,.3*(-1)**i)
 boing(T['see'],.3,330,.12)
 for t0 in T['on']:clunk(t0,.6)
-strings([48,60,64,67,72],D-T['on'][2],.06,T['on'][2],.25,.35)
+strings([48,60,64,67,72],T['foot']-T['on'][2],.06,T['on'][2],.25,.03)
 for i,k in enumerate((72,76,79,84)):piano(k,T['on'][2]+i*.14,1.6,.16)
 for i,k in enumerate((84,88,91)):put(fx,T['on'][2]+.1+i*.1,bell(k,1.0),.07)
-crowd(T['on'][2],D-T['on'][2],.17,350,2300)
+crowd(T['on'][2],T['foot']-T['on'][2]+.1,.17,350,2300)
+# somebody else wants it: everything stops, then the crowd wakes up
+kick(T['foot'],.9);put(fx,T['foot'],BOOM,.6);crowd(T['foot']+.05,.5,.12,300,1000);heart(T['foot']+.2,.4)
+for i,k in enumerate((57,57,64)):piano(k,T['grin']+(0,.18,.36)[i],1.0,.2)
+crowd(T['grin']+.1,D-T['grin']-.1,.2,400,2600)
 for s,p in((1,.5),(-1,-.5)):
     t0=T['clap']+(.05 if s>0 else .14)
-    while t0<D-.05:clap(t0,.34,p);t0+=np.pi/8.5
+    while t0<T['foot']-.05:clap(t0,.34,p);t0+=np.pi/8.5
 x=mus*.85+fx;x=np.tanh(x*1.15);x[-int(.12*R):]*=np.linspace(1,0,int(.12*R))[:,None];x*=.85/np.abs(x).max()
 w=wave.open('out/audio.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes((x*32767).astype('<i2').tobytes());w.close();print('audio ok')

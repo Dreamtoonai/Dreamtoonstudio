@@ -60,17 +60,42 @@ def bounce(at,g=.3,p=0):
 def tone(at,k,d,g,p=0):                  # soft music box and piano mix
     u=U(d);f=hz(k);put(mus,at,sum(np.sin(tau*f*h*(1+.0004*h*h)*u)/h**1.8*np.exp(-u*(1.5+1.1*h)) for h in range(1,6))*np.minimum(1,u/.004),g,p)
 def cheer(at,d,g):crowd(at,d,g,400,2400)
-# ---- your film from here on: every cue reads its time from T, so picture and sound cannot drift apart
-CH=[[48,55,60,64],[45,57,60,64],[41,57,60,65],[43,55,59,62]];MEL=[76,79,84,79,72,76,81,76]
-q=0;s=0.
-while s<T['drop']-.1:                    # a small tune until the surprise
-    c=CH[(q//4)%4];tone(s,MEL[q%8],.8,.16);put(mus,s,KICK if q%2==0 else TICK,.3 if q%2==0 else .12)
-    if q%4==0:tone(s,c[0]-12,1.6,.17);strings(c[1:],1.7,.02,s,.15,.3)
-    s+=.42;q+=1
-slide(T['drop']-.1,T['land']-T['drop'],1400,350,.12)
-thump(T['land'],.8);put(fx,T['land'],BOOM,.6);bounce(T['land']+.25,.35)
-heart(T['land']+.75,.9);heart(T['land']+1.35,.9)
-for i,k in enumerate((72,76,79,84)):put(fx,T['ask']+i*.06,bell(k,1.4),.1)
-strings([60,64,67,72],D-T['ask'],.05,T['ask'],.06,.3);tone(T['ask'],36,1.8,.2);cheer(T['ask'],min(1.5,D-T['ask']),.08)
+# ---- the film
+def tock(at,g,hi=0):                     # the clock: a wooden tick with a metal ring
+    u=U(.09);put(fx,at,np.sin(tau*(1150+350*hi)*u)*np.exp(-u*70),g);put(fx,at,nm(bp(nz(.09),2000,9000))*np.exp(-u*90),g*.5)
+def bong(at,k,g):                        # tower bell
+    u=U(3.2);f=hz(k);put(fx,at,sum(a*np.sin(tau*f*h*u)*np.exp(-u*d) for h,a,d in((.5,.5,.9),(1,1,1.2),(1.19,.5,1.8),(1.5,.35,2.2),(2,.5,2.6),(2.74,.25,4),(3.76,.15,6)))*np.minimum(1,u/.004),g)
+def grunt(at,d,g):creak(at,d,g)
+# hanging on: heavy ticks, wood under strain, a low nervous note
+for i in range(5):tock(.05+i*.5,.35,i%2)
+for a in(.55,1.35):grunt(a,.45,.22);put(fx,a,BOOM,.3)
+strings([36,43],2.3,.05,0,.1,.3);strings([48,51],2.2,.03,.1,.6,.3)
+# the countdown, bright and silly
+for i,t0 in enumerate((T['three'],T['two'],T['one'])):
+    pop(t0,72+2*i,.25);cheer(t0,.5,.1);put(mus,t0,KICK,.5);put(mus,t0+.275,TICK,.2)
+    for q,k in enumerate((60,64,67)):put(mus,t0+q*.09,pluck(k+2*i,.4),.12)
+z=T['zero'];cheer(z,.75,.26);crack(z,.2);slide(z,.35,500,1500,.06)
+for i,k in enumerate((72,76,79,84)):put(fx,z+i*.05,bell(k,.5),.08)
+for i in(0,1,2):tock(T['huh']-.1+i*.33,.14)                 # nothing happens
+pop(T['huh'],60,.18);sad(T['huh']+.05,.09)
+# the hand moves
+t0=T['tick'];tock(t0,.9);put(fx,t0,BOOM,.8);creak(t0+.05,.6,.3);clank(t0+.05,.2);strings([44,47,50],.8,.05,t0,.03,.2)
+t0=T['slip'];tock(t0,1.0);put(fx,t0,BOOM,1.0);slide(t0,.45,1300,420,.12);creak(t0+.2,.7,.3)
+for i in range(5):tock(t0+.12+i*.11,.12,1)                  # the year begins to turn
+strings([45,48,51],1.0,.06,t0,.03,.15);heart(t0+.45,.7)
+# he understands: everything goes quiet
+for i,(k,d) in enumerate(((76,.05),(72,.45),(69,.8))):tone(T['yam']+d,k,1.6,.14)
+heart(T['see'],.6);heart(T['sad']+.05,.8);tock(T['yam']+.3,.1);tock(T['sad'],.1)
+whoosh(T['off']+.15,.35,.3,-.4);pop(T['off'],67,.2)
+for i,k in enumerate((57,60,64,69)):put(mus,T['off']+i*.1,pluck(k,.4),.2);put(mus,T['off']+i*.1,TICK,.16)
+thump(T['leap'],.7);slide(T['leap'],.4,380,1500,.1);whoosh(T['leap']+.25,.5,.35)
+whoosh(T['grab']-.1,.35,.3)
+# the chain grows, the tune climbs with it
+for i,(t0,c,mel) in enumerate(((T['grab'],[41,57,60,65],77),(T['laugh'],[43,59,62,67],79),(T['ney'],[45,60,64,69],81),(T['haa'],[47,62,65,71],83),(T['wide'],[48,64,67,72],84),(T['ask']+.6,[41,65,69,72],81),(T['ask']+1.2,[43,62,67,71],79))):
+    d=1.0 if i<6 else .8;strings(c[1:],d,.05,t0,.05,.25);tone(t0,c[0]-12,1.4,.2);tone(t0,mel,1.2,.17);tone(t0+.3,mel-5,.9,.11);put(mus,t0,KICK,.45);put(mus,t0+.3,TICK,.15)
+for t0,p in((T['grab'],-.2),(T['ney'],.2),(T['haa'],-.2)):thump(t0,.8,p);clank(t0+.02,.2);creak(t0+.05,.35,.2);whoosh(t0-.1,.3,.25,p)
+cheer(T['laugh'],.7,.07);cheer(T['wide'],2.2,.13)
+bong(T['ask'],60,.16);pop(T['ask'],79,.18)
+whoosh(T['loop']+.3,.5,.22);tock(D-.45,.25)
 a=np.tanh((mus*.95+fx)*1.2);f=int(.02*R);a[-f:]*=np.linspace(1,0,f)[:,None];a[:f//10]*=np.linspace(0,1,f//10)[:,None];a=a/np.abs(a).max()*.84
 w=wave.open('out/audio.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(R);w.writeframes((a*32767).astype('<i2').tobytes())

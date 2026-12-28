@@ -20,9 +20,9 @@ function actor(V,mk){const q=mk(V),F=bf(q.x,q.z||0,q.hd||0),h=q.h||0,hands=v=>{c
 const shotOf=V=>{const i=CUT.findIndex(c=>V<c);return i<0?CUT.length:i};
 // words: [from, to, y, size, colour, text]. they pop in, and the last one stays
 function words(V){for(const[a,b,y,z,co,t]of CAP){if(V<a||V>=b)continue;const e=V-a+(a?0:.4),k=1+.3*Math.exp(-e*13),o=b==TOTAL?1:1-ss((V-b+.1)/.1);g.save();g.globalAlpha=o;g.translate(540,y);g.rotate(-.03);g.scale(k,k);txt(t,0,0,z,co,34,900);g.restore()}
- txt('@Velox90',190,1740,34,'rgba(255,255,255,.8)',6)}
+ if(window.EXTRA)EXTRA(V);txt('@Velox90',190,1740,34,'rgba(255,255,255,.8)',6)}
 // draw(V) gives one finished frame. film() is drawn `blur` times inside the frame for motion blur; words stay sharp
-const AC=mkc(W,H),AX=AC.getContext('2d'),MG=g;let blur=3;
-window.draw=V=>{const c0=shotOf(V);for(let k=0;k<blur;k++){g=MG;const v=V+k/(60*blur),u=shotOf(v)==c0&&v<TOTAL?v:V;MG.save();film(u);MG.restore();AX.globalAlpha=1/(k+1);AX.drawImage(c,0,0)}AX.globalAlpha=1;g=AX;words(V);return AC.toDataURL('image/jpeg',.94)};
+const AC=mkc(W,H),AX=AC.getContext('2d'),MG=g;
+window.draw=V=>{const c0=shotOf(V),blur=window.BLUR?BLUR(V):3;for(let k=0;k<blur;k++){g=MG;const v=V+k/(60*blur),u=shotOf(v)==c0&&v<TOTAL?v:V;MG.save();film(u);MG.restore();AX.globalAlpha=1/(k+1);AX.drawImage(c,0,0)}AX.globalAlpha=1;g=AX;words(V);return AC.toDataURL('image/jpeg',.94)};
 window.META=()=>({total:TOTAL,cuts:CUT,T,caps:CAP.map(c=>c[0])});
 window.sheet=()=>{g=MG;g.setTransform(1,0,0,1,0,0);g.fillStyle='#5a9be0';g.fillRect(0,0,W,H);CAST.forEach((id,k)=>[0,1,2,3].forEach((m,i)=>face(id,150+i*260,200+k*330,110,0,m)));return c.toDataURL('image/jpeg',.92)};

@@ -1,0 +1,20 @@
+// A little flat stage: one pitch, one goal, one scoreboard. Units are pixels of the wide view
+const W=1080,H=1920,cv=document.getElementById('c');let g=cv.getContext('2d');const O='#17131c';
+const cl=x=>Math.max(0,Math.min(1,x)),ss=x=>{x=cl(x);return x*x*(3-2*x)},L=(a,b,t)=>a+(b-a)*t,at=(V,a,b)=>ss((V-a)/(b-a)),pop=u=>u<=0?0:u>=1?1:1-Math.exp(-6*u)*Math.cos(8*u),near=(V,c,d)=>cl(1-Math.abs(V-c)/d),hsh=(a,b=0,c=0)=>{const s=Math.sin(a*127.1+b*311.7+c*74.7)*43758.5453;return s-Math.floor(s)};
+const key=(K,V,e=ss)=>{let i=0;if(V<=K[0][0])return K[0][1];while(i<K.length-1&&V>K[i+1][0])i++;if(i==K.length-1)return K[i][1];const t=e((V-K[i][0])/(K[i+1][0]-K[i][0])),a=K[i][1],b=K[i+1][1];return Array.isArray(a)?a.map((v,j)=>L(v,b[j],t)):L(a,b,t)};
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+const sm=(P,close=true)=>{const n=P.length,q=i=>close?P[(i+n)%n]:P[Math.max(0,Math.min(n-1,i))];g.beginPath();g.moveTo(...P[0]);for(let i=0;i<(close?n:n-1);i++){const a=q(i-1),b=q(i),d=q(i+1),e=q(i+2);g.bezierCurveTo(b[0]+(d[0]-a[0])/6,b[1]+(d[1]-a[1])/6,d[0]-(e[0]-b[0])/6,d[1]-(e[1]-b[1])/6,d[0],d[1])}if(close)g.closePath()};
+const st=(c,w,a=1)=>{g.globalAlpha=a;g.strokeStyle=c;g.lineWidth=w;g.lineJoin=g.lineCap='round';g.stroke();g.globalAlpha=1},fl=(c,a=1)=>{g.globalAlpha=a;g.fillStyle=c;g.fill();g.globalAlpha=1};
+const el=(x,y,a,b,r=0)=>{g.beginPath();g.ellipse(x,y,a,b,r,0,7)},ln=(...p)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q))},rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)},qd=(a,m,b)=>{g.beginPath();g.moveTo(...a);g.quadraticCurveTo(...m,...b)};
+const grp=(x,y,f,r=0,sx=1,sy=sx)=>{g.save();g.translate(x,y);g.rotate(r);g.scale(sx,sy);f();g.restore()};
+const lg=(x0,y0,x1,y1,...s)=>{const G=g.createLinearGradient(x0,y0,x1,y1);s.forEach((c,i)=>G.addColorStop(i/(s.length-1),c));return G};
+// a tube: dark edge, colour, a lighter side
+const tube=(P,w,col,hi)=>{sm(P,false);st(O,w+12);sm(P,false);st(col,w);if(hi){g.save();g.translate(-w*.2,-w*.12);sm(P,false);st(hi,w*.26,.45);g.restore()}};
+const ik=(a,b,l1,l2,s)=>{const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.min(l1+l2-1,Math.max(20,Math.hypot(dx,dy))),t=Math.atan2(dy,dx),k=Math.acos(cl((l1*l1+d*d-l2*l2)/(2*l1*d)*.5+.5)*2-1);const m=[a[0]+Math.cos(t+s*k)*l1,a[1]+Math.sin(t+s*k)*l1];return[m,[a[0]+Math.cos(t)*d,a[1]+Math.sin(t)*d]]};
+// heads: 600 x 1100 sheet, looking right, neck at the bottom. kept in a small store
+const HS={};let hn=0;const Q=(v,n)=>Math.round((v||0)*n)/n;
+function head(id,x,y,k,dir,rot,e){const q={bl:Q(e.bl,5),bl2:Q(e.bl2??e.bl,5),gx:Q(e.gx,8),gy:Q(e.gy,8),sm:Q(e.sm,8),op:Q(e.op,8),br:Q(e.br,1),nt:e.nt?1:0,wi:Q(e.wi,5),pf:Q(e.pf,6)},n=id+Object.values(q).join('_');let c=HS[n];if(!c){if(++hn>140){for(const z in HS)delete HS[z];hn=1}c=HS[n]=mk(660,920);const t=c.getContext('2d');t.scale(.8,.8);t.translate(20,30);HO.draw(t,id,q)}
+ const px=id=='M'?416:438,py=id=='M'?900:930;grp(x,y,()=>g.drawImage(c,-px-20,-py-30,825,1150),rot*dir,k*dir,k)}
+const ball=(x,y,r,a)=>{el(x,y+r+3,r*1.0,r*.2);fl('#0b3a14',.35);el(x,y,r,r);st(O,11);const G=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r*1.1);G.addColorStop(0,'#fff');G.addColorStop(.7,'#e9edf4');G.addColorStop(1,'#a9b3c6');g.fillStyle=G;g.fill();g.save();el(x,y,r,r);g.clip();grp(x,y,()=>{const pen=(px,py,s,t)=>{g.beginPath();for(let i=0;i<5;i++){const u=t+i*1.2566;g.lineTo(px+Math.cos(u)*s,py+Math.sin(u)*s)}g.closePath();fl('#1b1b26')};pen(0,0,r*.36,.3);for(let i=0;i<5;i++){const u=.3+i*1.2566;ln([Math.cos(u)*r*.36,Math.sin(u)*r*.36],[Math.cos(u)*r*.72,Math.sin(u)*r*.72]);st('#1b1b26',r*.06);pen(Math.cos(u)*r*.98,Math.sin(u)*r*.98,r*.34,u)}},a);g.restore()};
+// a set of false teeth. a = how far open
+const teeth=(x,y,k,a,r=0)=>grp(x,y,()=>{for(const s of[1,-1]){g.save();g.scale(1,s);g.rotate(-a*.5);const P=[[-50,-4],[-54,-26],[-30,-44],[6,-48],[40,-40],[56,-22],[54,-4]];sm(P);st(O,12);fl('#f0868c');sm([[-44,-30],[0,-42],[42,-30]],false);st('#ffc0c0',6,.8);for(let i=0;i<6;i++){rr(-50+i*17.5,-22+Math.abs(i-2.5)*1.5,16,24,6);st(O,5);fl('#fffdf4')}g.restore()}},r,k);

@@ -1,0 +1,3 @@
+const{chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1800,height:1500}});p.on('pageerror',e=>console.log(e.message));
+await p.setContent('<body style="margin:0"><canvas id=k width=1800 height=1500></canvas>');await p.addScriptTag({content:fs.readFileSync(__dirname+'/heads.js','utf8')+`;const k=document.getElementById('k').getContext('2d');k.fillStyle='#4f86bd';k.fillRect(0,0,1800,1500);const E=[{sm:.15},{sm:.9,bl2:1,br:6},{sm:1,op:1,br:10}];['R','M'].forEach((id,j)=>E.forEach((e,i)=>{k.save();k.translate(30+i*590,20+j*745);k.scale(.72,.72);HQ.draw(k,id,e);k.restore()}));`});
+await p.screenshot({path:__dirname+'/../out/heads.png'});await b.close()})()

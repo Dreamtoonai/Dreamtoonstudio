@@ -5,11 +5,11 @@ const TX=.1,TY=2.72,TZ=-1.0,TS=.99;
 // on the screen: Ronaldo left of Messi, waiting for the match to start
 function onTV(V){setCam([0,1.62,2.55],[0,1.62,0],1380);const down=at(V,T.look,T.look+.25)*(1-at(V,T.act,T.act+.12))+at(V,T.wink2-.3,T.wink2-.1),in_=at(V,T.act,T.act+.12)*(1-at(V,T.wink2-.35,T.wink2-.1));
  const lean=down*.07,br=Math.sin(V*2.6)*.006,sq=hit_(V,T.act)*.05;
- const R={id:'RC',kt:1,n:7,k:.95,x:-.43-lean*.3,z:.1+lean,hd:.12,hyaw:key([[0,.12],[T.look,.12],[T.look+.3,-.12],[T.act,-.12],[T.act+.15,.28],[T.wink2-.35,.28],[T.wink2,-.05]],V),tilt:-.09*down+.015*Math.sin(V*1.7),h:br-sq,hand:s=>[-.43+s*(.3+.03*in_),.93+br*2,.2],
-  ex:{gx:-.55*down+.5*in_,gy:.55*down-.3*in_,sm:key([[T.smirk,0],[T.smirk+.4,.9],[T.act,.9],[T.act+.12,0],[T.wink2-.3,0],[T.wink2+.2,1]],V),so:key([[0,.2],[T.smirk,.2],[T.smirk+.4,.7],[T.act,.7],[T.act+.1,0],[T.wink2,.8]],V),br:.4*hit_(V,T.wink-.25)+.5*in_,bl:lids(V,[.3,T.act+.02,3.3,5.0],T.wink),jo:key([[T.laugh,0],[T.laugh+.35,.9]],V)}};
+ const R={id:'RC',kt:1,n:7,k:.88,x:-.36-lean*.3,z:.1+lean,hd:.12,hyaw:.3,tilt:-.09*down+.015*Math.sin(V*1.7),h:br-sq,hand:s=>[-.36+s*(.3+.03*in_),.93+br*2,.2],
+  ex:{gx:-.75*down+.3*in_,gy:.6*down-.3*in_,sm:key([[T.smirk,0],[T.smirk+.4,.9],[T.act,.9],[T.act+.12,0],[T.wink2-.3,0],[T.wink2+.2,1]],V),so:key([[0,.2],[T.smirk,.2],[T.smirk+.4,.7],[T.act,.7],[T.act+.1,0],[T.wink2,.8]],V),br:.4*hit_(V,T.wink-.25)+.5*in_,bl:lids(V,[.3,T.act+.02,3.3,5.0],T.wink),jo:key([[T.laugh,0],[T.laugh+.35,.9]],V)}};
  const look=at(V,T.wink+.15,T.wink+.35)*(1-at(V,T.act-.05,T.act+.1)),wk=at(V,T.wink2-.35,T.wink2-.1);
- const M={id:'MC',kt:0,n:10,k:.92,x:.45,z:-.08,hd:-.12,hyaw:key([[0,-.05],[T.wink+.1,-.05],[T.wink+.35,-.45],[T.act,-.45],[T.act+.15,-.2],[T.wink2-.35,-.2],[T.wink2-.05,.0]],V),tilt:.02*Math.sin(V*1.9+1)+.07*wk,h:.05-br,hand:s=>[.45+s*.31,.93-br*2,.12],
-  ex:{gx:-.6*look-.35*wk+.1*Math.sin(V*2)*(1-look),gy:.1*look+.5*wk-.2*in_,sm:Math.max(.5*look,key([[T.wink2-.3,0],[T.wink2+.1,1]],V)),so:.7*Math.max(look,wk),br:.9*look,wi:.4*look,bl:lids(V,[.95,2.6,3.2,5.1],T.wink2),jo:key([[T.laugh+.1,0],[T.laugh+.45,.8]],V)}};
+ const M={id:'MC',kt:0,n:10,k:.87,x:.45,z:-.08,hd:-.12,hyaw:-.3,tilt:.02*Math.sin(V*1.9+1)+.07*wk,h:.05-br,hand:s=>[.45+s*.31,.93-br*2,.12],
+  ex:{gx:.4*look-.5*wk+.1*Math.sin(V*2)*(1-look),gy:.1*look+.5*wk-.2*in_,sm:Math.max(.5*look,key([[T.wink2-.3,0],[T.wink2+.1,1]],V)),so:.7*Math.max(look,wk),br:.9*look,wi:.4*look,bl:lids(V,[.95,2.6,3.2,5.1],T.wink2),jo:key([[T.laugh+.1,0],[T.laugh+.45,.8]],V)}};
  act(M,V);act(R,V);
  for(const[t,p]of[[T.wink,R],[T.wink2,M]]){const e=(V-t+.04)/.42;if(e>0&&e<1){const q=P([p.x+.2,2.08-(p==M?.12:0)+.12*e,.3]);g.fillStyle='#fffbe0';g.save();g.translate(q[0],q[1]);g.rotate(e*1.4);const r=95*Math.sin(e*3.14);g.shadowColor='#ffe48a';g.shadowBlur=30;star5_(0,0,r);g.restore()}}}
 const hit_=(V,t,d=.22)=>V>t&&V<t+d?Math.sin((V-t)/d*Math.PI):0;

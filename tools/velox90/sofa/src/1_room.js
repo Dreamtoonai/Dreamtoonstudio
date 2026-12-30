@@ -92,3 +92,8 @@ function sofa(sag){const z=.32,D=(x,y)=>{const p=P([x,y,z]);return p},top=x=>.93
  path();g.lineJoin='round';g.strokeStyle=O;g.lineWidth=22;g.stroke();g.fillStyle='#a5573f';g.fill();g.save();path();g.clip();for(let i=0;i<9;i++){const p=D(-1.12+i*.28,.9);g.fillStyle='rgba(70,24,24,.18)';g.fillRect(p[0]-4,p[1],8,900)}
  g.strokeStyle='#c97a58';g.lineWidth=16;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]+22):g.moveTo(p[0],p[1]+22));g.stroke();const q=D(.62,.42);g.translate(q[0],q[1]);g.rotate(.12);g.fillStyle='#d9a24a';g.fillRect(-70,-60,140,120);g.setLineDash([16,12]);g.strokeStyle='#fff1d0';g.lineWidth=6;g.strokeRect(-60,-50,120,100);g.setLineDash([]);g.restore();
  const G=g.createLinearGradient(0,pts[15][1],0,H);G.addColorStop(0,'rgba(22,14,60,.35)');G.addColorStop(1,'rgba(16,8,40,.86)');path();g.fillStyle=G;g.fill()}
+
+// the three-quarter heads take over for the two on television
+{const old=H4.draw,cc={};H4.draw=function(G,id,x,y,R,yaw,mood,rot=0){if((id!='MC'&&id!='RC')||mood!=9)return old.apply(this,arguments);
+ const m=id=='MC'?'M':'R',E=window.EXP,k=m+E.k;let im=cc[k];if(!im){if((cc.n=(cc.n||0)+1)>160){for(const q in cc)delete cc[q]}im=cc[k]=mkc(660,820);const t=im.getContext('2d');t.translate(20,60);HQ.draw(t,m,{bl:E.bl[0],bl2:E.bl[1],gx:E.gx,gy:E.gy,sm:.15+.85*E.sm,op:E.jo,br:14*E.br-6*(E.so<.3?1:0)})}
+ const s=1.14*R/1.72/150,ch=m=='M'?664:692,a=cl(Math.abs(yaw)/.12),d=yaw<0?-1:1;G.save();G.translate(x,y+1.14*R);G.rotate(rot);G.scale(d*s*(.8+.2*a),s);G.drawImage(im,-320-20,-ch-60);G.restore()}}

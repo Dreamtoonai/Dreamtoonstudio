@@ -45,6 +45,11 @@ sub("const w=mw*(I.joyw||1.3),","const w=mw*(EX?1.12+((I.joyw||1.3)-1.12)*EX.jo:
 sub("else{const d=mood==2?.045:M?.014:-.004,","else{const S_=EX?EX.sm:0,mw=I.mouth[0]*(1+.17*S_),d=(mood==2?.045:M?.014:-.004)-.115*S_,")
 sub("if(M&&!joy&&!VV.young){","if(M&&!joy&&!VV.young&&!(EX&&EX.so>.3)){")
 sub(" return cv}]))};"," if(VV.over)VV.over({id,c,f,s,sm,st,fill,cur,two,ell,soft,I,sn,EX});return cv}]))};")
+# ---- own haircut for one age: VV.top = outline, VV.back = behind the ears, VV.hair = strands
+sub("TOP=J?[","TOP=VV.top?VV.top[id](h,hl):J?[")
+sub("if(M||RR)for(let i=0;i<12;i++)","if((M||RR)&&!VV.top)for(let i=0;i<12;i++)")
+sub(" if(as>.12){ell([-sn*.4,-.4]"," if(VV.back)VV.back({id,c,h,hl,s,f,sm,st,fill,cur,two,soft,I,sn,rn,N});\n if(as>.12){ell([-sn*.4,-.4]")
+sub(" if(M){const P=TOP;"," if(VV.hair)VV.hair({id,c,h,hl,s,f,sm,st,fill,cur,two,soft,cap,I,sn,rn,N,TOP});else if(M){const P=TOP;")
 FA=rd(B+'src/2_faces.js')
 def fs(a,b):
     global FA

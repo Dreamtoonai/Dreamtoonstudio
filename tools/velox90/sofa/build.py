@@ -1,6 +1,6 @@
 # Joins the shared engine from ../top5_strikers with this video's own files into out/video.html
 import base64,os,re
-TOTAL=5.6
+TOTAL=23.6
 os.chdir(os.path.dirname(os.path.abspath(__file__)));os.makedirs('out/frames',exist_ok=True)
 B='../top5_strikers/'
 font=base64.b64encode(open(B+'font/anton-latin-400-normal.woff2','rb').read()).decode()

@@ -11,6 +11,18 @@ const mo=v=>{const{c,f,sm,st,fill,cur,ell,I,EX}=v,y=I.mouth[1]-.17,j=EX?EX.sm:0;
 const DAD=mkAlt({jt:.95,over:mo,tweak(D){Object.assign(D.K,{skin:'#e6ae7c',mid:'#c98c58',deep:'#7c4c2a',hi:'#f5c999',hair:'#19110d',h2:'#33241a',h3:'#54402f',bc:'#19110d'});D.K.face=D.K.face.map(([a,b])=>[a*1.07,b*.97]);D.K.nose=[.29,.64]}});
 const SON=mkAlt({young:1,kid:1,jt:.78,tweak(D){young(D.K,.74,2.3,1.12);Object.assign(D.K,{skin:'#e2aa78',mid:'#c98a58',deep:'#c98a58',hi:'#ffd9ac',hair:'#2a1a12',h2:'#4a3020',h3:'#6d4a32',bc:'#2a1a12',iris:'#3a2010'});D.K.eye[2]=.2;D.K.eye[4]=0;D.K.brow=D.K.brow.map(([a,b],i)=>[a*.97,[-.3,-.36,-.41,-.41,-.3,-.35,-.36,-.31][i]])}});
 for(const[id,v,ch,s]of[['D1',DAD,.98,'#d9a06e'],['S1',SON,.77,'#e2aa78']]){H4.ID[id]={...H4.ID.K,chin:H4.ID.K.chin*ch};H4.alt[id]=v.K;HD[id]={s,h:'#19110d'};H4.altBack[id]=H4.altBack.M}
+// Our own caricatures: the few things everybody knows, made big. Messi: round nose, ginger beard. Ronaldo: long jaw, angry brows, the mole
+const CARI=mkAlt({pr:.1,bd:['#94502d','#cc8450','#a35d35','#6b361c'],
+ tweak(D){const m=D.M,r=D.R;m.face=m.face.map(([a,b],i)=>[a*(i>3?1.04:1.02),b>.5?b*.94:b]);m.eye=[.43,-.06,.25,.15,.0];m.brow=m.brow.map(([a,b])=>[a*1.03,b*1.05-.16]);m.nose=[.3,.6];m.mouth=[.4,1.08];Object.assign(m,{skin:'#f3b68e',mid:'#d98e64',hi:'#ffdfc2',hair:'#3a2317',h2:'#62402a',h3:'#94694a',bc:'#4a2c1c'});
+  r.face=r.face.map(([a,b],i)=>[a*(b>.5?.93:.95),b>.5?b*1.07:b]);r.eye=[.42,-.03,.24,.135,.03];r.brow=r.brow.map(([a,b],i)=>[a*1.02,b*1.12-.1+(i>0&&i<5?-.045:.02)]);r.nose=[.25,.66];r.mouth=[.4,1.13];Object.assign(r,{skin:'#e6a871',hi:'#ffd6a6'})},
+ over(v){const{id,c,f,sm,st,fill,cur,two,ell,soft,EX}=v,j=EX?EX.sm:0;
+  if(id=='M'){ // the nose grows out of the bridge: a pear, not a ball
+   const y=.43,q=(x,Y,d)=>f(x,Y,d),P=[q(-.07,-.04,.12),q(-.1,.16,.26),q(-.23,.36,.3),q(-.29,.52,.28),q(-.2,.68,.28),q(0,.73,.32),q(.2,.68,.28),q(.29,.52,.28),q(.23,.36,.3),q(.1,.16,.26),q(.07,-.04,.12)],p=q(0,.5,.36);
+   soft(.05,()=>{ell([p[0]+.03,p[1]+.13],.31,.2);fill('#8a4526',.5)});const G=c.createLinearGradient(p[0]-.1,p[1]-.5,p[0]+.08,p[1]+.26);G.addColorStop(0,'#f3b68e');G.addColorStop(.45,'#f6b491');G.addColorStop(.75,'#ee9a7c');G.addColorStop(1,'#cf7657');sm(P);fill(G);
+   soft(.05,()=>{ell([p[0]-.06,p[1]-.08],.11,.09);fill('#ffd9c2',.85)});sm(P.slice(2,9),false);st('#5a2817',.036,.95);two(k=>{ell(q(k*.13,.665,.3),.055,.028,k*.35);fill('#4a1c12',.95);cur(q(k*.24,.44,.28),q(k*.17,.52,.3),q(k*.2,.63,.28),'#a85a3c',.022,.7)});
+   soft(.07,()=>two(k=>{ell(f(k*.66,.38),.17,.11);fill('#f0806a',.2+.25*j)}))}
+  else{ell(f(.56,.72),.034,.034);fill('#4a2412');two(k=>{cur(f(k*.9,.55),f(k*.72,.95),f(k*.6,1.35),'#a8632f',.03,.6)})}}});
+for(const[id,b,n]of[['MC','M',.94],['RC','R',1.07]]){H4.ID[id]={...H4.ID[b],chin:H4.ID[b].chin*n};H4.alt[id]=CARI[b];HD[id]={...HD[b],s:b=='M'?'#f3b68e':'#e6a871'}}
 // 2006 as the photographs of 2006 and 2007 show them: Messi with long loose hair, Ronaldo with short tousled waves
 // a lock of hair: thick at the root, a point at the tip
 const lock=(v,P,col,w,a=1)=>{const n=P.length,A=[],B=[];P.forEach((p,i)=>{const q=P[Math.min(n-1,i+1)],o=P[Math.max(0,i-1)],dx=q[0]-o[0],dy=q[1]-o[1],l=Math.hypot(dx,dy)||1,t=w*(i==n-1?.1:1-.55*i/(n-1));A.push([p[0]-dy/l*t,p[1]+dx/l*t]);B.unshift([p[0]+dy/l*t,p[1]-dx/l*t])});v.sm([...A,...B]);v.fill(col,a)};

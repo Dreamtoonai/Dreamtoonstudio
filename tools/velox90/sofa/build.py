@@ -50,10 +50,15 @@ sub("TOP=J?[","TOP=VV.top?VV.top[id](h,hl):J?[")
 sub("if(M||RR)for(let i=0;i<12;i++)","if((M||RR)&&!VV.top)for(let i=0;i<12;i++)")
 sub(" if(as>.12){ell([-sn*.4,-.4]"," if(VV.back)VV.back({id,c,h,hl,s,f,sm,st,fill,cur,two,soft,I,sn,rn,N});\n if(as>.12){ell([-sn*.4,-.4]")
 sub(" if(M){const P=TOP;"," if(VV.hair)VV.hair({id,c,h,hl,s,f,sm,st,fill,cur,two,soft,cap,I,sn,rn,N,TOP});else if(M){const P=TOP;")
+# ---- caricature switches: beard colours, pupil size
+sub("fill('#5d3623',d*.66)","fill(VV.bd?VV.bd[0]:'#5d3623',d*(VV.bd?.95:.66))")
+sub("r<.2?'#b98055':r<.42?'#7d4a2e':'#38200f'","VV.bd?(r<.3?VV.bd[1]:r<.6?VV.bd[2]:VV.bd[3]):r<.2?'#b98055':r<.42?'#7d4a2e':'#38200f'")
+sub(":fear?.062:.092;",":fear?.062:VV.pr||.092;")
 FA=rd(B+'src/2_faces.js')
 def fs(a,b):
     global FA
     assert FA.count(a)==1,a;FA=FA.replace(a,b)
 fs("*20)/20,N=","*(mood==9?40:20))/(mood==9?40:20),N=");fs("k=id+q+(bk?'b':mood)+N;","k=id+q+(bk?'b':mood==9?'x'+EXP.k:mood)+N;if(!cache[k]&&(cache.n=(cache.n||0)+1)>220){for(const z in cache)delete cache[z]}")
 js='\n'.join([rd(B+'src/1_engine.js'),FA,P,rd('../ball_came_back/src/1_ages.js'),rd('../one_match/src/1_more_ages.js'),"const IN=0,SC=[],IS={pl:[]},K=1,TOTAL=%s;let S={pl:[{},{}],tg:1e9,to:[0,1,-1e6],ball:[['p',0,1e9,[0,0,-1e6]]],w:''};const add=(a,b)=>a.map((v,i)=>v+b[i]);"%TOTAL,'\n'.join(player),rd(B+'src/6_hud.js'),rd('../ball_came_back/src/2_world.js'),rd('../one_match/src/2_pitch.js'),rd('../stop_clock/src/1_kit.js'),rd('../shadow/src/1_light.js'),rd('src/1_room.js'),rd('src/2_film.js')])
+a='bk2?.75:.35';assert js.count(a)==2;js=js.replace(a,"bk2?.75:pl.id=='MC'||pl.id=='RC'?1.02:.35") # shirt numbers above the heads in front
 open('out/video.html','w').write('<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:Anton;src:url(data:font/woff2;base64,'+font+')}</style><canvas id=c width=1080 height=1920></canvas><script>'+js+'</script>')

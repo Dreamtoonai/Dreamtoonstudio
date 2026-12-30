@@ -6,6 +6,10 @@ function years(id,e){z=97;const M=id=='M',I=M?IM:IR,o=e.op||0,w=(a,m,b,k=5,al=.7
   blob(3,300,600,9,7,'#a8714c',.7);blob(3,330,318,8,6,'#a8714c',.6);blob(3,560,330,10,7,'#a8714c',.6);
   // a long white beard over the chin
   const J=36*o,P=[[196,700],[232,800],[280,900],[330,980],[384,1050+J],[430,1092+J],[470,1040+J],[540,966+J],[596,880],[640,760],[626,700],[584,800],[540,838+J],[460,846+J],[380,840+J],[300,800]];sm(P.slice(0,11),false);st(OUT,15);sm(P);fill('#c9cbd3');hair(P,900,()=>{const x=190+rn()*460,y=690+rn()*380,q=rn();cur([x,y],[x+(430-x)*.04,y+18],[x+(430-x)*.13,y+38],q<.4?'#ffffff':q<.75?'#e4e5ea':'#a2a4ae',4,.85)})}
+ if(M&&e.pf>.05){const p=e.pf; // cheeks full of air, lips in a small ring
+  for(const[x,y,r]of[[304,690,84],[590,690,58]]){const R=r*(.45+.8*p);ell(x,y,R,R*.92);st(I.line,6,.75);const G=c.createRadialGradient(x-R*.3,y-R*.4,4,x,y,R);G.addColorStop(0,'#ffe2cc');G.addColorStop(.6,'#f2b69a');G.addColorStop(1,'#dc8c74');c.fillStyle=G;c.fill()}
+  ell(462,730,98,44);fill('#d5d6dc');for(let i=0;i<90;i++){const u=rn()*2-1;cur([462+u*92,702+rn()*50],[462+u*96,722+rn()*50],[462+u*102,742+rn()*46],rn()<.5?'#fff':'#a9abb5',4,.8)}
+  ell(466,726,27,24);st(OUT,5);fill(I.lip);ell(466,726,14,12);fill('#2c090b')}
  else{for(let i=0;i<4;i++)w([258,232+i*28],[440,212+i*29+(i%2)*8],[668,240+i*27],6,.7);
   for(const[a,m,b]of[[[286,492],[350,532],[416,494]],[[296,512],[350,560],[410,518]],[[544,498],[604,536],[664,504]],[[552,518],[604,562],[656,522]]])w(a,m,b,6,.8);
   for(let i=0;i<4;i++)w([270,442+i*13],[238,436+i*21],[204,424+i*34],5,.75);for(let i=0;i<3;i++)w([680,464+i*14],[698,462+i*22],[712,456+i*32],4,.6);

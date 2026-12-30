@@ -1,6 +1,6 @@
 // The last goal. 999 on the board, forty years later, an empty net, and somebody else's teeth
-const T={creak:.35,kick:1.45,back:1.75,wide:2.45,snail:3.5,line:5.5,stop:7.1,face:7.9,jaw:8.5,mes:9.25,fly:10.95,arc:11.15,land:12.25,line2:12.35,bite:13.55,in:13.75,board:14.1,flip:14.35,joy:15.05,siu:15.5,siul:16.3,who:17.15,name:17.45,down:18.2,duo:18.75,crack:19.35,grin:19.95,end:20.75,drop:20.8,pick:21.15};
-const TOTAL=22.2,CUT=[T.wide,T.line,T.face,T.mes,T.arc,T.line2,T.board,T.joy,T.who,T.duo,T.grin,T.end];
+const T={creak:.35,kick:1.45,back:1.75,wide:2.45,snail:3.5,line:5.5,stop:7.1,face:7.9,jaw:8.5,mes:9.25,idea:10.0,inh:10.45,fly:11.95,arc:12.15,land:13.25,line2:13.35,bite:14.55,in:14.75,board:15.10,flip:15.35,joy:16.05,siu:16.50,siul:17.30,who:18.15,name:18.45,down:19.20,duo:19.75,crack:20.35,grin:20.95,end:21.75,drop:21.80,pick:22.15};
+const TOTAL=23.2,CUT=[T.wide,T.line,T.face,T.mes,T.arc,T.line2,T.board,T.joy,T.who,T.duo,T.grin,T.end];
 const GY=1500,BX=742,SX=238,IX=60,MX=462,BR=46;
 const bx=V=>V<T.kick?BX:V<T.stop?L(BX,SX,(u=>1-Math.pow(1-u,1.55))((V-T.kick)/(T.stop-T.kick))):V<T.bite?SX:V<T.in+.5?L(SX,IX,ss((V-T.bite)/.6)):IX;
 // ---- scenery
@@ -68,7 +68,7 @@ function mes(V,o){const{x,y=1412,k=.8,rock=0,e={},hr=0,arms=[],sh=0}=o,c=SK.M;gr
  grp(-20,-268,()=>{g.scale(o.dir||1,1);g.font='88px Anton';g.textAlign='center';g.textBaseline='middle';g.strokeStyle='#fff';g.lineWidth=14;g.lineJoin='round';g.strokeText('10',0,0);g.fillStyle='#1c3f82';g.fillText('10',0,0);g.textAlign='left'});
  // blanket
  const B=[[-86,-196],[20,-212],[104,-196],[140,-120],[134,-54],[60,-70],[-20,-58],[-88,-84]];sm(B);st(O,13);fl('#7a4fa8');g.save();sm(B);g.clip();for(let i=0;i<8;i++){ln([-90+i*34,-230],[-90+i*34,-30]);st('#ffd76a',7,.8)}for(let i=0;i<5;i++){ln([-100,-200+i*34],[150,-200+i*34]);st('#ffd76a',7,.8)}g.restore();
- tube([[-22,-390],[-14,-420]],36,c[0]);head('M',-2,-398,.33,1,hr,e);
+ tube([[-22,-390],[-14,-420]],36,c[0]);head('M',-2,-398,.33,o.hd||1,hr,e);
  function arm(h,far){const s=[far?20:-52,-352],q=ik(s,h,96,96,h[2]||1),m=q[0],a=q[1];tube([s,m,a],24,far?'#d4a88e':c[0]);tube([s,[L(s[0],m[0],.8),L(s[1],m[1],.8)]],46,far?'#d5e2f0':'#fff');(h[4]?palm:h[4]===2?0:fist)(a[0],a[1],far?['#d4a88e','#ad7d64']:c,h[5]||0);if(h[6])h[6](a)}
  if(arms[0])arm(arms[0],0)},0,k*(o.dir||1),k)}
 const snail=(x,y,k,V)=>grp(x,y,()=>{const s=1+.09*Math.sin(V*7);el(0,8,70,9);fl('#0b3a14',.3);sm([[-66*s,4],[-40,-18],[20,-20],[44,-58],[66,-60],[72,-36],[52*s,4]]);st(O,10);fl('#f0c67a');for(const a of[52,68]){ln([a-2,-56],[a+4,-88]);st(O,9);el(a+5,-92,9,9);st(O,6);fl('#fff');el(a+8,-92,4,4);fl(O)}qd([56,-34],[62,-28],[68,-36]);st(O,4);el(-10,-44,44,42);st(O,11);g.fillStyle=lg(-40,-80,30,0,'#ff9a5a','#c14a2c');g.fill();g.beginPath();for(let i=0;i<40;i++){const a=i*.32,r=36-i*.88;g.lineTo(-10+Math.cos(a)*r,-44+Math.sin(a)*r)}st('#8a2c1a',6)},0,-k,k);
@@ -90,7 +90,7 @@ const cam=V=>{const i=shotOf(V);return[
  ()=>key([[T.wide,[540,1000,1.02]],[T.line,[500,1050,1.12]]],V,x=>x),
  ()=>key([[T.line,[330,1420,1.9]],[T.stop,[285,1440,2.25]],[T.face,[280,1445,2.32]]],V),
  ()=>key([[T.face,[790,985,2.3]],[T.jaw,[790,985,2.45]],[T.mes,[790,990,2.55]]],V),
- ()=>key([[T.mes,[480,1085,2.0]],[T.fly-.15,[480,1070,2.15]],[T.fly+.2,[465,1060,1.95]]],V),
+ ()=>key([[T.mes,[490,1105,1.8]],[T.idea,[470,1130,1.82]],[T.fly-.2,[455,1125,1.98]],[T.fly+.2,[440,1130,1.75]]],V),
  ()=>key([[T.arc,[460,900,1.5]],[T.land,[390,1180,1.5]]],V),
  ()=>key([[T.line2,[320,1430,2.1]],[T.bite,[285,1440,2.3]],[T.board,[240,1420,2.1]]],V),
  ()=>key([[T.board,[690,620,1.6]],[T.flip+.1,[690,620,1.75]],[T.joy,[690,620,1.65]]],V),
@@ -99,31 +99,35 @@ const cam=V=>{const i=shotOf(V);return[
  ()=>key([[T.duo,[680,1080,1.3]],[T.grin,[680,1080,1.4]]],V),
  ()=>key([[T.grin,[478,1085,2.15]],[T.end,[474,1070,2.4]]],V),
  ()=>key([[T.end,[690,1040,1.36]],[TOTAL,[715,1020,1.42]]],V)][i]()};
-const shake=V=>[[T.kick,9,7],[T.back,8,9],[T.stop,3,9],[T.flip,14,6],[T.siul,22,6],[T.crack,14,7],[T.bite,8,8]].reduce((a,[t,m,k])=>V>t?a+m*Math.exp(-(V-t)*k):a,0);
+const shake=V=>[[T.kick,9,7],[T.back,8,9],[T.stop,3,9],[T.flip,14,6],[T.siul,22,6],[T.crack,14,7],[T.bite,8,8],[T.fly-.15,9,8]].reduce((a,[t,m,k])=>V>t?a+m*Math.exp(-(V-t)*k):a,0);
 const GRIP=[128,-262,1];// where he holds the stick
 function ronaldo(V){let o;const tr=2.2*Math.sin(V*38);
  if(V<T.wide){const back=at(V,T.creak,T.kick-.12),k=cl((V-T.kick+.1)/.16),f=at(V,T.kick+.12,T.kick+.6),kk=k*(1-f),ow=pop((V-T.back)/.25);
   const fx=42-150*back*(1-k)+96*kk,fy=-70*back*(1-k)-46*kk;
   o={x:905,foot:[fx,Math.min(0,fy),.5*back*(1-k)-.3*kk],jit:tr*(.5+.7*back),arms:[ow>0?mixa(GRIP,GRIP,1):GRIP,ow>0?[-70,-300,-1,0]:[118,-268,1]],b:1,hr:.05*back-.12*ow+.012*tr*.4,e:{gx:.5,gy:.75*(1-ow),sm:ow>0?-.7:-.1-.3*back,op:.75*ow,bl:V>T.kick&&!ow?.6:ow>.2?.15:.3+.6*near(V,.18,.1),wi:ow,br:ow*8-6*back}}}
  else if(V<T.joy){const s=at(V,T.stop,T.stop+.2),j=pop((V-T.jaw)/.35),tw=V>T.face&&V<T.jaw&&Math.sin(V*46)>.2?.55:0,hope=V<T.stop;
-  o={x:905,jit:.5*tr,arms:[GRIP,V>T.bite?[210,-420,-1,0,1,.5]:[118,-268,1]],hr:.03*Math.sin(V*2)+.1*j,e:{gx:.7,gy:hope?.35:.3,sm:hope?.5:V>T.bite?.9:-.2-.45*j,op:V>T.bite?.8:hope?.12:.85*j,bl:.25*(1-s),bl2:.25*(1-s)+tw,br:hope?5:10*j,wi:Math.max(.9*j,V>T.bite?1:0)}}}
+  o={x:905,jit:.5*tr,arms:[GRIP,V>T.bite?[210,-420,-1,0,1,.5]:[118,-268,1]],hr:.03*Math.sin(V*2)+.1*j,e:{gx:.7,gy:hope?.35:.3,sm:hope?.5:V>T.bite?.9:-.2-.4*j,op:V>T.bite?.8:hope?.12:.85*j*(1-at(V,T.mes-.45,T.mes-.2)),bl:.25*(1-s),bl2:.25*(1-s)+tw,br:hope?5:10*j,wi:Math.max(.9*j,V>T.bite?1:0)}}}
  else if(V<T.duo){const u=at(V,T.joy,T.joy+.25),a=cl((V-T.siu)/(T.siul-T.siu)),up=Math.sin(a*Math.PI)*330,l=V>T.siul?1:0,sq=.1*Math.exp(-Math.max(0,V-T.siul)*9)*l;
   o={x:905,b:1-u,dir:a>.25&&a<.75?1:-1,hop:up,cn:0,foot:l||a>.7?[74,0]:[42,-40*Math.sin(a*3.14)],arms:l?[[128,-296,1,0,1,2.5],[-138,-296,-1,0,1,-2.5]]:[[150,-640+60*(1-u),-1,0],[-120,-650,1,0]],e:V>T.name+.3?{sm:-.6,op:.85,br:10,wi:1,gy:-.9,gx:.1}:{sm:1,op:1,br:9,gy:V>T.who?-.8:-.2,gx:.1},hr:l?-.12:0};if(V>=T.who)o.y=GY+165}
  else{const c=cl((V-T.crack)/.12),p=at(V,T.pick,T.pick+.35),low=at(V,T.crack+.3,T.crack+.8);
   o={x:905,b:c,jit:c*tr*.6,cn:p>.5,foot:[L(74,42,at(V,T.crack+.4,T.crack+.9)),0],arms:[mixa([128,-296,1,0,1,2.5],GRIP,p>.02?1:low*.0+c*.6),mixa([-138,-296,-1],[118,-268,1],at(V,T.crack+.1,T.pick+.3))],hr:c?.05-.15*Math.exp(-(V-T.crack)*5):-.12,
-   e:c?{gx:.5+.2*low,gy:L(.1,.75,p),sm:-.65+.5*p,op:.8*Math.exp(-(V-T.crack-.2)*2.2)*(1-p),wi:1-p,br:9*(1-p),bl:.3*p}:{sm:-.6,op:.45,br:9,wi:.6,gx:at(V,T.duo+.1,T.duo+.3),gy:.4*at(V,T.duo+.1,T.duo+.3)}}}
+   e:c?{gx:.5+.2*low,gy:L(.1,.75,p),sm:-.65+.5*p,ag:1,op:.8*Math.exp(-(V-T.crack-.2)*2.2)*(1-p),wi:0,br:-9*(1-p),bl:.15+.15*p}:{sm:-.6,op:.45,br:9,wi:.6,gx:at(V,T.duo+.1,T.duo+.3),gy:.4*at(V,T.duo+.1,T.duo+.3)}}}
  ron(V,o)}
 const mixa=(a,b,t)=>a.map((v,i)=>i<2?L(v,b[i]??v,t):t>.5?b[i]:v);
-function messi(V){const lh=V<T.kick?0:V<T.fly?at(V,T.back+.2,T.wide+.3):0,sus=V>T.line&&V<T.stop?1:0,big=at(V,T.mes,T.mes+.3)*(V<T.fly?1:0),r=.05*Math.sin(V*2.6)+lh*.05*Math.sin(V*(9+4*big)),nt=V>T.fly;
- const slap=lh*Math.max(0,Math.sin(V*(9+4*big)));let e,arms=[[60,-212-60*slap,1],[96,-206,1]],hr=.02*Math.sin(V*2)-.1*big*(.5+.5*Math.sin(V*13)),sh=0;
- if(!nt){e={gx:.5,gy:-.1,sm:.3+.7*lh,op:lh*(.6+.4*Math.sin(V*(11+4*big))),bl:lh>.4?.85*(big||.6):0,br:4*lh};if(big)sh=-5*Math.abs(Math.sin(V*13))}
- else if(V<T.board)e={gx:-.7,gy:.1,wi:1,br:10,op:.55,sm:-.3,nt:1,bl:0},arms=[[40,-300,1,0,1,.2],[96,-206,1]];
- else if(V<T.duo)e={gx:.4,gy:-.3,wi:1,br:9,op:.7,sm:.4,nt:1},arms=[[40,-300,1,0,1,.2],[96,-206,1]];
- else{const q=at(V,T.grin-.35,T.grin-.05);e={gx:.6,gy:0,sm:.9*q,op:.75*q*(1-at(V,TOTAL-.35,TOTAL-.1)),nt:1,br:8*(1-q)+3,bl2:near(V,T.grin+.5,.2)>.3?1:0,wi:1-q},arms=[mixa([60,-212,1],[8,-332,1],q*(1-at(V,TOTAL-.5,TOTAL-.1))),mixa([96,-206,1],[170,-300,-1,0,1,.7],q*(1-at(V,TOTAL-.5,TOTAL-.1)))];hr=.09*q*Math.sin(V*5)}
- mes(V,{x:MX,rock:r*.8,e,arms,hr,sh})}
+function messi(V){let e,arms=[[60,-212,1],[96,-206,1]],hr=.02*Math.sin(V*2),sh=0,hd=1,r=.045*Math.sin(V*2.6);const oops=[40,-300,1,0,1,.2],lap=[96,-206,1];
+ if(V<T.line)e={gx:key([[0,.6],[T.kick,.6],[T.wide,.2],[T.line,-.8]],V),gy:.55,sm:.35,br:7*at(V,T.kick,T.wide),bl:near(V,2.9,.09)+near(V,4.4,.09)},hr=.05*at(V,T.wide,T.line);
+ else if(V<T.mes)e={gx:-.8,gy:.7,wi:.7,br:9,sm:-.3,op:.3*at(V,T.stop,T.stop+.2)},r*=.3;
+ else if(V<T.fly){ // poor man. he looks at him, at the ball, and has a kind idea
+  const id=at(V,T.idea,T.idea+.15),inh=at(V,T.inh,T.fly-.32),bw=at(V,T.fly-.2,T.fly-.05);hd=V>T.idea?-1:1;
+  e=hd>0?{gx:.8,gy:-.1,so:1,sm:-.45,br:7,bl:.2}:{gx:.6,gy:.5,sm:.4*(1-inh),br:9*(1-bw),pf:inh>.12?inh:0,wi:.5*inh,bl:bw>.4?1:0};
+  hr=hd<0?-.2*inh*(1-bw)+.2*bw+.03*Math.sin(V*50)*inh:-.03;sh=-12*inh*(1-bw);r=-.09*inh*(1-bw)+.07*bw;arms=[[60,-212-20*inh,1],lap]}
+ else if(V<T.board)hd=-1,e={gx:.7,gy:.3,wi:1,br:10,op:.6,sm:-.4,nt:1},arms=[oops,lap],hr=.05;
+ else if(V<T.duo)e={gx:.4,gy:-.7,wi:1,br:10,op:.6,sm:-.3,nt:1},arms=[oops,lap];
+ else{const q=at(V,T.grin-.1,T.grin+.2)*(1-at(V,TOTAL-.45,TOTAL-.1));e={gx:q>.3?-.1:.7,gy:q>.3?-.5:.2,sm:-.3+.75*q,op:.35*(1-at(V,TOTAL-.5,TOTAL-.2)),nt:1,br:10*(1-at(V,TOTAL-.4,TOTAL)),wi:1-q};sh=-14*q;arms=[mixa(oops,[30,-318,1,0,1,.5],q),mixa(lap,[176,-300,-1,0,1,.6],q)];if(V>TOTAL-.3)arms=[[60,-212,1],lap];hr=.1*q}
+ mes(V,{x:MX,rock:r,e,arms,hr,sh,hd})}
 // flight of the teeth, then hop hop hop to the ball
-const TP=V=>{if(V<T.fly)return null;if(V<T.land){const u=(V-T.fly)/(T.land-T.fly);return[L(498,430,u),L(1118,1530,u)-440*4*u*(1-u)*.62,.7+.15*u,(u<.8?.5:.2)+.4*Math.sin(V*24),-u*7]}
- if(V<T.bite+.02){const u=(V-T.land)/(T.bite-T.land),h=u*5%1;return[L(430,SX+90,u),1534-70*Math.sin(h*Math.PI)*(1-.3*u),.85,.25+.75*Math.abs(Math.sin(V*21)),-6.283-.1+.15*Math.sin(V*20)]}
+const TP=V=>{if(V<T.fly)return null;if(V<T.land){const u=(V-T.fly)/(T.land-T.fly);return[L(432,404,u),L(1118,1530,u)-250*4*u*(1-u),.7+.15*u,(u<.8?.5:.2)+.4*Math.sin(V*24),-u*6.283]}
+ if(V<T.bite+.02){const u=(V-T.land)/(T.bite-T.land),h=u*5%1;return[L(404,SX+90,u),1534-70*Math.sin(h*Math.PI)*(1-.3*u),.85,.25+.75*Math.abs(Math.sin(V*21)),-6.283-.1+.15*Math.sin(V*20)]}
  const u=cl((V-T.bite)/.3);return[SX+90-30*Math.sin(u*3.14),1534,.85,.5*Math.abs(Math.sin(V*15)),-6.283]};
 function film(V){const[x,y,z]=cam(V),s=shake(V),q=s*Math.sin(V*71),r=s*Math.cos(V*63);g.setTransform(1,0,0,1,0,0);g.fillStyle='#6fc3ee';g.fillRect(0,0,W,H);g.translate(W/2+q,H/2+r);g.scale(z,z);g.translate(-x,-y);
  g.drawImage(BG,-400,-300);
@@ -135,8 +139,10 @@ function film(V){const[x,y,z]=cam(V),s=shake(V),q=s*Math.sin(V*71),r=s*Math.cos(
  let B=[bx(V),GY],a=-(BX-bx(V))/BR;if(V>T.duo){const u=cl((V-T.drop)/.4),h=[0,1,.0][0];const hh=u<1?900*(1-u*u):70*Math.abs(Math.sin(Math.min(1,(V-T.drop-.4)/.3)*Math.PI));B=[BX,GY-hh];a=0}
  const bl=()=>ball(B[0],B[1]-6,BR,a);if(V<T.duo||V>T.drop)bl();
  const tp=TP(V);if(tp&&V<T.board&&V>T.fly)teeth(tp[0],tp[1],tp[2],tp[3],tp[4]);
+ {const u=(V-T.fly+.2)/.75;if(u>0&&u<1)for(let i=0;i<6;i++){const a=2.35+(i-2.5)*.13,q=60+190*u,p=q+90*(1-u)+20*hsh(i);ln([455+Math.cos(a)*q,1000+Math.sin(a)*q],[455+Math.cos(a)*p,1000+Math.sin(a)*p]);st('#fff',9*(1-u)+1,.9*(1-u))}}
+ {const u=(V-T.grin-.05)/.75;if(u>0&&u<1){const X=535,Y=1000+70*u;g.beginPath();g.moveTo(X,Y-26);g.quadraticCurveTo(X+20,Y+4,X,Y+14);g.quadraticCurveTo(X-20,Y+4,X,Y-26);st(O,7);fl('#8fdcff')}}
  ronaldo(V);goalFront();
- puff(V,T.kick,BX+20,GY+30,.7);puff(V,T.siul,905,GY,1.7);puff(V,T.land,430,1550,.6);puff(V,T.bite,SX+66,1520,.8);puff(V,T.drop+.4,BX,GY+30,.7);
+ puff(V,T.kick,BX+20,GY+30,.7);puff(V,T.siul,905,GY,1.7);puff(V,T.land,404,1550,.6);puff(V,T.bite,SX+66,1520,.8);puff(V,T.drop+.4,BX,GY+30,.7);
  for(const[t,X,Y]of[[T.back,990,1070],[T.crack,985,1080]]){const u=(V-t)/.6;if(u>0&&u<1)for(let i=0;i<5;i++){const A=-2.6+i*.55;star(X+Math.cos(A)*170*Math.sqrt(u),Y+Math.sin(A)*150*Math.sqrt(u),30*Math.sin(Math.min(1,u*1.2)*3.14)+1,u*4+i)}}
  // the stick flies away and comes home
  const cf=V>T.joy&&V<T.joy+1.1?[(V-T.joy)/1.1,0]:V>T.pick-.35&&V<T.pick+.18?[(V-T.pick+.35)/.53,1]:0;if(cf){const u=cf[0],X=cf[1]?L(1040,785,u):L(980,1120,u),Y=cf[1]?L(500,1240,u*u):1200-900*u+100*u*u;grp(X,Y,()=>cane([0,-120],[22,140]),cf[1]?(1-u)*8:u*11)}

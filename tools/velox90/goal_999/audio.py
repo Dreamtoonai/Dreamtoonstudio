@@ -61,59 +61,102 @@ def tone(at,k,d,g,p=0):                  # soft music box and piano mix
     u=U(d);f=hz(k);put(mus,at,sum(np.sin(tau*f*h*(1+.0004*h*h)*u)/h**1.8*np.exp(-u*(1.5+1.1*h)) for h in range(1,6))*np.minimum(1,u/.004),g,p)
 def cheer(at,d,g):crowd(at,d,g,400,2400)
 
-# ---- the film
-T=m['T'];X=lambda k:T[k]
-u=U(D);put(fx,0,nm(bp(nz(D),300,1400)),.022)
-def bird(a,p):
-    for j in range(3):
-        q=U(.09);put(fx,a+j*.13,np.sin(tau*(2600*q+4200*q*q))*np.sin(np.pi*q/.09),.035,p)
-for a_,p in((.2,-.5),(3.0,.5),(5.0,-.4)):bird(a_,p)
 def boing(at,g):q=U(.5);put(fx,at,np.sin(tau*np.cumsum(180+90*np.sin(tau*11*q)*np.exp(-q*5))/R)*np.exp(-q*6),g)
 def bone(at,g=.4):
     for j in range(5):put(fx,at+j*.028,nm(bp(nz(.05),900,5000))*np.exp(-U(.05)*110),g*(1-.12*j))
-def tune(at,ks,s_,g,f):
-    for j,k in enumerate(ks):
-        if k:f(at+j*s_,k,g,(-1)**j*.2)
-def bsn(a,k,g,p):                         # a small old bassoon
-    q=U(.24);f=hz(k);x=sum(np.sin(tau*f*h*q)*w for h,w in((1,.5),(2,1),(3,.8),(4,.4),(5,.25)));put(mus,a,x/2.5*np.minimum(1,q/.012)*np.exp(-q*9),g,p)
-plk=lambda a,k,g,p:put(mus,a,pluck(k,.4),g,p)
-# he winds up
-creak(X('creak'),1.0,.13);tune(.0,(48,0,55,0,50,0,55,0),.18,.15,bsn);thump(X('kick'),.55);bone(X('back'),.55);boing(X('back')+.05,.16)
-# the slowest shot in history
-tune(X('wide')+.05,(48,60,55,60,50,62,55,62,48,60,55,60,50,62,55,62),.19,.13,bsn);tune(X('wide')+.05,(72,0,76,0,74,0,77,0,72,0,76,0,74,0,77,0),.19,.06,plk)
-i=0;v=1.5
-while v<X('stop')-.1:put(fx,v,nm(bp(nz(.06),200,1200))*np.exp(-U(.06)*50),.07);i+=1;v+=.16+.03*i
-def ha(at,g,f0,n_,d=.13):                 # a wheezy old laugh
-    for j in range(n_):
-        q=U(.1);f=f0*(1.1-.04*(j%6));x=sum(np.sin(tau*f*h*q)/h**.8 for h in range(1,12));x=bp(x,500,1900)+.6*bp(nz(.1),700,3200);put(fx,at+j*d,nm(x)*np.sin(np.pi*q/.1)**.8,g*(1-.03*(j%6)))
-ha(X('wide')+.2,.10,210,7,.17);ha(X('wide')+1.8,.07,205,5,.17)
-# to the line
-strings((55,56),X('stop')-X('line'),.03,X('line'),.6,.1)
-for j in range(4):heart(X('line')+.1+j*.38,.6)
-put(fx,X('stop'),np.sin(tau*(300*U(.12)-900*U(.12)**2))*np.exp(-U(.12)*25),.25);bird(X('stop')+.3,.3)
-for j in range(5):put(fx,X('face')+.1+j*.09,TICK,.25)
-sad(X('jaw'),.17)
-ha(X('mes')+.02,.24,215,13,.125);creak(X('mes')+.2,.2,.05);creak(X('mes')+.9,.2,.05)
-pop(X('fly'),76,.4);slide(X('arc'),1.05,1500,420,.09)
-for j in range(8):put(fx,X('arc')+j*.13,TICK,.2)
+# ---- the film. bed = the band, which never leaves; fx = what you see
+T=m['T'];X=lambda k:T[k]
+B=.4615/2                                 # half a beat at 130
+def env(q,d,a=.012,r_=.05):return np.minimum(1,q/a)*np.clip((d-q)/r_,0,1)
+def clar(a,k,d,g,p=.15):                  # clarinet: the tune
+    q=U(d);f=hz(k)*(1+.006*np.sin(tau*5.4*q)*np.clip((q-.12)/.1,0,1))*(1-.03*np.exp(-q*40));ph=tau*np.cumsum(f)/R
+    put(mus,a,sum(np.sin(h*ph)*w for h,w in((1,1),(2,.12),(3,.55),(4,.08),(5,.3),(7,.14)))*env(q,d)*(.75+.25*np.exp(-q*6)),g,p)
+def tuba(a,k,d=.26,g=.3):
+    q=U(d);ph=tau*hz(k)*q;put(mus,a,np.tanh(1.3*sum(np.sin(h*ph)/h**1.1 for h in range(1,7)))*env(q,d,.015,.08)*np.exp(-q*4),g)
+def chop(a,ks,g=.07,d=.1):                # accordion offbeats
+    q=U(d)
+    for i,k in enumerate(ks):
+        for s_,p in((-.004,-.45),(.004,.45)):put(mus,a,bp(np.sign(np.sin(tau*hz(k)*(1+s_)*q)),250,3500)*env(q,d,.006,.04),g,p)
+def brass(a,ks,d,g):
+    q=U(d)
+    for i,k in enumerate(ks):
+        ph=tau*hz(k)*q*(1+.002*(i%2));put(mus,a,sum(np.sin(h*ph)/h*np.minimum(1,q*60/h) for h in range(1,12))*env(q,d,.015,.06),g,(-.35,.3,0,.45)[i%4])
+def xyl(a,k,g,p=0):q=U(.3);f=hz(k);put(mus,a,(np.sin(tau*f*q)*np.exp(-q*13)+.5*np.sin(tau*f*3.93*q)*np.exp(-q*32))*np.minimum(1,q/.001),g,p)
+def hat(a,g=.06):put(mus,a,TICK,g,.3)
+def brush(a,g=.1):q=U(.13);put(mus,a,nm(bp(nz(.13),1500,8000))*np.exp(-q*30),g,-.2)
+def kick(a,g=.35):put(mus,a,KICK,g)
+CH={'C':(36,43,(60,64,67)),'A':(33,40,(60,64,69)),'D':(38,45,(62,65,69)),'G':(31,38,(59,62,65)),'F':(29,36,(60,65,69)),'c':(36,43,(60,63,67)),'g':(31,38,(59,62,67)),'f':(29,36,(60,65,68))}
+def band(at,bars,mel,end,tune=clar,g=.2,full=0): # bars: a letter each (4 half-beats = half a bar of 4)
+    for i,c_ in enumerate(bars):
+        lo,hi,tr=CH[c_];t0=at+i*4*B
+        for h in range(4):
+            a_=t0+h*B
+            if a_>=end-.03:return
+            if h%2==0:tuba(a_,lo if h==0 else hi);kick(a_,.42 if full else .16)
+            else:chop(a_,tr,.055 if full else .045);brush(a_,.24 if full else .11)
+            hat(a_,.1 if full else .05);hat(a_+B/2,.05)
+            for z,k in enumerate(mel[i*4+h] if isinstance(mel[i*4+h],tuple) else (mel[i*4+h],)):
+                if k and a_+z*B/2<end-.05:tune(a_+z*B/2,k,B*(.9 if not isinstance(mel[i*4+h],tuple) else .45),g)
+# 1. an old man's tiptoe
+A_=[72,0,(76,77),79, 0,76,0,72, (74,75),76,74,0, 71,0,67,0, 72,0,(76,77),79, 0,81,0,79, (77,76),74,71,74, 72,0,0,67]
+band(0,'CCDGCAGC',A_,X('line'))
+# 2. nearer and nearer: everything holds its breath
+l0,l1=X('line'),X('stop');q=U(l1-l0);roll=nm(bp(nz(l1-l0),900,6000))[:len(q)]*(.55+.45*np.sin(tau*17*q))*(q/(l1-l0))**1.3;put(mus,l0,roll,.24)
+for k,p in((55,-.3),(56,.3),(67,0)):
+    x=sum(np.sin(h*tau*hz(k)*(1+.05*q/(l1-l0))*q)/h for h in range(1,8))*(.6+.4*np.sin(tau*12*q))*(q/(l1-l0));put(mus,l0,x,.085,p)
+z=l0;s_=.42
+while z<l1-.12:tuba(z,31,.16,.42);kick(z,.35);z+=s_;s_*=.87
+put(fx,X('stop'),np.sin(tau*(300*U(.12)-900*U(.12)**2))*np.exp(-U(.12)*25),.4)
+for o in(.18,.42):xyl(X('stop')+o,55-int(o*10),.3)
+for j in range(5):put(fx,X('face')+j*.11,TICK,.35)
+# 3. one small violin for him
+def vio(a,k,d,g):
+    q=U(d);f=hz(k)*(1+.009*np.sin(tau*5.8*q)*np.clip(q/.15,0,1))*(1-.05*np.exp(-q*14));ph=tau*np.cumsum(f)/R;x=bp(sum(np.sin(h*ph)/h**.9 for h in range(1,16)),350,5200);put(mus,a,x*env(q,d,.05,.08),g,.1)
+z=X('jaw')
+for k,d in((79,.36),(77,.2),(75,.36),(74,.2),(72,.42)):vio(z,k,d+.05,.22);z+=d
+strings((48,55,60,63),X('idea')-X('jaw')+.1,.05,X('jaw'),.1,.2)
+# 4. the kind idea, the big breath
+for j,k in enumerate((72,79,84)):put(mus,X('idea')+j*.06,bell(k,1.2),.2)
+i0,i1=X('inh'),X('fly')-.2;n_=9
+for j in range(n_):
+    a_=i0+(i1-i0)*j/n_;brass(a_,(55+j,59+j),.13,.045+.006*j);tuba(a_,43+j,.12,.25);brush(a_,.08+.02*j)
+q=U(i1-i0);put(fx,i0,nm(bp(nz(i1-i0),500,2600))[:len(q)]*np.sin(np.pi*q/(i1-i0)/2)**2,.3);slide(i0+.2,i1-i0-.25,280,1150,.09)
+q=U(.55);put(fx,i1,nm(bp(nz(.55),300,4200))*np.minimum(1,q/.02)*np.exp(-q*5),.75)
+pop(X('fly'),76,.7);slide(X('arc'),1.05,1500,420,.13)
+for j,k in enumerate((96,93,91,88,86,84,81,79,76)):xyl(X('arc')+j*.115,k,.17,.4-.09*j)
+# 5. teeth on tour: a gallop
 n_h=5;dt=(X('bite')-X('land'))/n_h
-for j in range(n_h+1):
-    a_=X('land')+j*dt;pop(a_,64+2*j,.22)
-    for q_ in(.05,.11,.17):put(fx,a_+q_,nm(bp(nz(.03),1800,7000))*np.exp(-U(.03)*130),.4)
-crack(X('bite'),.45);whoosh(X('in')+.05,.3,.2);put(fx,X('in')+.12,nm(bp(nz(.35),2500,8000))*np.exp(-U(.35)*12),.16)
-for j in range(8):put(fx,X('board')+j*.03,TICK,.3)
-crack(X('flip'),.4);put(fx,X('flip'),BOOM,.35);cheer(X('flip'),X('name')-X('flip')+.15,.4)
-for j,k in enumerate((60,64,67,72)):tone(X('flip')+j*.07,k,1.2,.12)
-strings((48,55,60,64,67,72),X('name')-X('flip')-.05,.05,X('flip'),.06,.15);tune(X('joy'),(72,76,79,84,79,84,88,91),.14,.15,plk)
-for j in range(5):put(fx,X('flip')+j*.45,KICK,.3)
-whoosh(X('siu')+.1,.5,.25);put(fx,X('siul'),BOOM,.55);thump(X('siul'),.7)
-# the small print
-put(fx,X('name')-.05,nm(bp(nz(.3),1200,7000))*np.exp(-U(.3)*14),.4);u=U(.9);put(fx,X('name'),np.sign(np.sin(tau*116*u))*np.minimum(1,(.9-u)/.05)*.5+0*u,.10)
-ha(X('name')+.35,.05,200,4,.17)
-for j in range(8):put(fx,X('down')+.02+j*.03,TICK,.3)
-pop(X('down')+.12,48,.3);bird(X('duo')+.05,-.4);bone(X('crack'),.75);slide(X('crack')+.05,.5,900,250,.07);boing(X('crack')+.05,.2)
-ha(X('grin')+.02,.17,225,5,.13);put(mus,X('grin')+.45,bell(88,1.0),.15)
-slide(X('drop')-.15,.5,1300,500,.05);bounce(X('drop')+.4,.5);pop(X('pick')+.18,60,.25);tune(X('end')+.05,(48,0,55,0,50,0,55),.18,.13,bsn)
+for j in range(n_h):
+    a_=X('land')+j*dt;pop(a_,64+2*j,.25);tuba(a_,(36,43,38,45,47)[j],.13,.42);kick(a_,.3)
+    for z,k in enumerate(((72,76,79),(74,77,81),(76,79,83),(77,81,84),(79,83,86))[j]):xyl(a_+z*dt/3,k,.27)
+    for q_ in(dt*.33,dt*.66):put(fx,a_+q_,nm(bp(nz(.03),1800,7000))*np.exp(-U(.03)*130),.45);brush(a_+q_,.1)
+crack(X('bite'),.6);whoosh(X('in')+.05,.3,.3);put(fx,X('in')+.12,nm(bp(nz(.35),2500,8000))*np.exp(-U(.35)*12),.25)
+for j in range(10):brush(X('board')+j*.025,.06+.02*j)
+# 6. one thousand! the whole band
+F0=X('flip');crack(F0,.4);put(fx,F0,BOOM,.4);cheer(F0,X('name')-F0+.1,.42)
+P_=[84,0,(84,86),88, 0,84,0,79, 81,(81,83),84,86, 83,79,83,86, 88,0,84,88, 91,0,88,0]
+band(F0,'CCFGCC',P_,X('name')-.02,lambda a,k,d,g:(brass(a,(k-12,k-8 if k%12 in(0,5,7) else k-9,k),d,.075),xyl(a,k,.12)),.2,1)
+whoosh(X('siu')+.1,.5,.25);put(fx,X('siul'),BOOM,.6);thump(X('siul'),.7);brass(X('siul'),(48,55,60,64),.3,.08)
+# 7. the small print: the record stops
+q=U(.38);f=900*np.exp(-q*5)+300*np.sin(tau*9*q);put(fx,X('name')-.04,bp(np.sign(np.sin(tau*np.cumsum(f)/R))+.8*rg.standard_normal(len(q)),400,5000)*env(q,.38,.005,.1),.32)
+for j,(k,d) in enumerate(((58,.24),(57,.24),(56,.24),(55,.75))):
+    q=U(d);f=hz(k)*(1+.025*np.sin(tau*6*q)*(d>.4));ph=tau*np.cumsum(f)/R;put(mus,X('name')+.42+j*.24,bp(sum(np.sin(h*ph)/h for h in range(1,12)),200,1700)*env(q,d,.02,.05),.36);tuba(X('name')+.42+j*.24,k-24,d,.25)
+pop(X('down')+.12,48,.3)
+# 8. the stare
+for j in range(3):xyl(X('duo')+.02+j*.2,60,.2);hat(X('duo')+.12+j*.2,.1)
+bone(X('crack'),.95);slide(X('crack')+.05,.5,900,250,.10);boing(X('crack')+.05,.28)
+for j,(k,d) in enumerate(((67,.1),(68,.1),(67,.1),(64,.22),(0,.1),(60,.22))):
+    if k:clar(X('grin')+.02+j*.12,k+12,d,.22)
+tuba(X('grin')+.02,36);tuba(X('grin')+.5,31);chop(X('grin')+.26,(60,64,67),.05)
+# 9. the tiptoe again, landing on the bar line where the film starts over
+E0=D-6*B;band(E0,'GC',[67,69,71,74,72,0],D,g=.2)
+slide(X('drop')-.1,.45,1300,500,.07);bounce(X('drop')+.4,.5);pop(X('pick')+.18,60,.25)
+# what he does at the start
+u=U(D);put(fx,0,nm(bp(nz(D),300,1400)),.02)
+creak(X('creak'),1.0,.10);thump(X('kick'),.7);bone(X('back'),.7);boing(X('back')+.05,.2)
+print('second: band / effects, dB');rms=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9)
+for s_ in range(int(D)+1):print(s_,'%.0f / %.0f'%(rms(mus[s_*R:(s_+1)*R]),rms(fx[s_*R:(s_+1)*R])),end='   ')
+print()
 u=U(.4);out=np.zeros((n,2));N=n+len(u)
 for ch in(0,1):
     ir=bp(rg.standard_normal(len(u))*np.exp(-u*12),200,5000);ir/=np.sqrt((ir**2).sum());w_=np.fft.irfft(np.fft.rfft(fx[:,ch]+mus[:,ch],N)*np.fft.rfft(ir,N),N)[:n];out[:,ch]=mus[:,ch]+fx[:,ch]+.18*w_

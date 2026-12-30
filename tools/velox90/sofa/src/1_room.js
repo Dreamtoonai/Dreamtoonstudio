@@ -95,5 +95,5 @@ function sofa(sag){const z=.32,D=(x,y)=>{const p=P([x,y,z]);return p},top=x=>.93
 
 // the three-quarter heads take over for the two on television
 {const old=H4.draw,cc={};H4.draw=function(G,id,x,y,R,yaw,mood,rot=0){if((id!='MC'&&id!='RC')||mood!=9)return old.apply(this,arguments);
- const m=id=='MC'?'M':'R',E=window.EXP,k=m+E.k;let im=cc[k];if(!im){if((cc.n=(cc.n||0)+1)>160){for(const q in cc)delete cc[q]}im=cc[k]=mkc(660,820);const t=im.getContext('2d');t.translate(20,60);HQ.draw(t,m,{bl:E.bl[0],bl2:E.bl[1],gx:E.gx,gy:E.gy,sm:.15+.85*E.sm,op:E.jo,br:14*E.br-6*(E.so<.3?1:0)})}
- const s=1.14*R/1.72/150,ch=m=='M'?664:692,a=cl(Math.abs(yaw)/.12),d=yaw<0?-1:1;G.save();G.translate(x,y+1.14*R);G.rotate(rot);G.scale(d*s*(.8+.2*a),s);G.drawImage(im,-320-20,-ch-60);G.restore()}}
+ const m=id=='MC'?'M':'R',E=window.EXP,k=m+E.k;let im=cc[k];if(!im){if((cc.n=(cc.n||0)+1)>160){for(const q in cc)delete cc[q]}im=cc[k]=mkc(470,640);const t=im.getContext('2d');t.scale(.56,.56);t.translate(20,40);HQ.draw(t,m,{bl:E.bl[0],bl2:E.bl[1],gx:E.gx,gy:E.gy,sm:.1+.9*E.sm,op:E.jo,br:14*E.br-6*(E.so<.3?1:0)})}
+ const s=1.14*R/1.72/(m=='M'?232:250),ch=m=='M'?944:968,cx=m=='M'?416:438,a=cl(Math.abs(yaw)/.12),d=yaw<0?-1:1;G.save();G.translate(x,y+1.14*R);G.rotate(rot);G.scale(d*s*(.8+.2*a),s);G.drawImage(im,-cx-20,-ch-40,470/.56,640/.56);G.restore()}}
